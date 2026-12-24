@@ -1,17 +1,78 @@
+import GeometricSingularityLoop.AdSCFTEntanglementRyuTakayanagi
+import GeometricSingularityLoop.ArchimedeanTraceBridge
+import GeometricSingularityLoop.BlochFloquetPeriodicManifold
+import GeometricSingularityLoop.CKMUnitarityJarlskogCP
+import GeometricSingularityLoop.CompetitiveConjectureMaster
+import GeometricSingularityLoop.ConformalFieldTheoryCentralCharge
+import GeometricSingularityLoop.ContinuumSchwingerSO4
+import GeometricSingularityLoop.CosmologicalFriedmannExpansion
+import GeometricSingularityLoop.CrystallographicGroupAction
+import GeometricSingularityLoop.EulerProductBridge
+import GeometricSingularityLoop.ExplicitArchimedeanIntegral
+import GeometricSingularityLoop.ExplicitWeilDistribution
+import GeometricSingularityLoop.ExplicitWeilMaster
+import GeometricSingularityLoop.GTOM11DCrossTheoryClosure
+import GeometricSingularityLoop.GTOMFiftyModuleMasterClosure
+import GeometricSingularityLoop.GTOMMaterialsMasterClosure
+import GeometricSingularityLoop.GTOMSixtyModuleGrandClosure
+import GeometricSingularityLoop.GTOMUnifiedBridge
+import GeometricSingularityLoop.GaugeAnomalyCancellation
+import GeometricSingularityLoop.GeneralRelativisticGeodesicCurvature
+import GeometricSingularityLoop.GeometricSingularityLoopGeneratedAll
+import GeometricSingularityLoop.GlobalEulerProduct
+import GeometricSingularityLoop.GuinandWeilContour
+import GeometricSingularityLoop.HiggsElectroweakSymmetryBreaking
+import GeometricSingularityLoop.HolonomyBerryCurvature
+import GeometricSingularityLoop.LatticeSU3MassGapToy
+import GeometricSingularityLoop.LiConverseGeometry
+import GeometricSingularityLoop.LiCriticalLineGeometry
+import GeometricSingularityLoop.LiHigherOrderBounds
+import GeometricSingularityLoop.LiPositivityCriterion
+import GeometricSingularityLoop.LiPositivityHigherOrder
+import GeometricSingularityLoop.LiThirdOrderBounds
+import GeometricSingularityLoop.LoopMellinTransform
+import GeometricSingularityLoop.M2M5BraneLoopProjection
 import GeometricSingularityLoop.MTheoryControlCompactification
 import GeometricSingularityLoop.MTheoryThreeFormChernSimons
-import GeometricSingularityLoop.M2M5BraneLoopProjection
 import GeometricSingularityLoop.MTheoryWebOfDualities
+import GeometricSingularityLoop.MaxwellElectrodynamicsPoynting
+import GeometricSingularityLoop.MellinInversionBridge
+import GeometricSingularityLoop.NavierStokesVorticityEnergy
+import GeometricSingularityLoop.NoetherGaugeConservation
+import GeometricSingularityLoop.NonHermitianSkinEffect
+import GeometricSingularityLoop.NonlinearSolitonKdV
+import GeometricSingularityLoop.NonlocalGramKernel
+import GeometricSingularityLoop.OsterwalderSchraderReflection
+import GeometricSingularityLoop.PMNSNeutrinoOscillation
+import GeometricSingularityLoop.ParametricSingularityLoop
+import GeometricSingularityLoop.QCDAsymptoticFreedomRunning
+import GeometricSingularityLoop.QuantizedFluxJosephsonPhase
+import GeometricSingularityLoop.QuantumErrorCorrectionStabilizer
+import GeometricSingularityLoop.QuantumHarmonicOscillatorLadder
+import GeometricSingularityLoop.QuantumInformationEntanglement
+import GeometricSingularityLoop.RGRemainderContraction
+import GeometricSingularityLoop.RenormalizationGroupFixedPoint
+import GeometricSingularityLoop.ResidueExplicitFormula
+import GeometricSingularityLoop.SpectralZetaDeterminant
+import GeometricSingularityLoop.SpinStatisticsDiracSpinor
+import GeometricSingularityLoop.StrongColorSU3Extension
 import GeometricSingularityLoop.SupergravityGravitinoSpinorBridge
-import GeometricSingularityLoop.GTOM11DCrossTheoryClosure
+import GeometricSingularityLoop.SymplecticHamiltonianFlow
+import GeometricSingularityLoop.ThermodynamicLandauerEntropy
+import GeometricSingularityLoop.TopologicalKTheoryIndex
+import GeometricSingularityLoop.UnifiedSingularityLoopRH
+import GeometricSingularityLoop.WeilConvolutionBridge
+import GeometricSingularityLoop.WeilPositivityEquivalence
+import GeometricSingularityLoop.ZetaAnalyticityBridge
+import GeometricSingularityLoop.ZetaFunctionalBridge
 
 /-!
-# GeometricSingularityLoop — Top-Level Repository Theorems
-## Root Entry Point for the GTOM-11D Cross-Theory Correspondence Pipeline
+# GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
+## Exports all 67 repository modules and Top-Level 11D Correspondence Theorems
 
-Importing `GeometricSingularityLoop` exports all machine-verified theorems
-bridging 11D Supergravity and M-Theory compactifications ($M_{11} = M_4 \times K_7$)
-to the 11D GTOM hierarchical control manifold ($D_1\text{--}D_{11}$).
+Importing `GeometricSingularityLoop` brings the entire GTOM formalization suite—
+spanning Tiers I–VI (Modules 1–74+) and the 5-layer GTOM-11D Cross-Theory
+Correspondence Pipeline—under a single root import.
 -/
 
 namespace GeometricSingularityLoop
@@ -25,9 +86,7 @@ open GTOM11DGrandClosure
 
 noncomputable section
 
-/-- **Top-Level Theorem 1 (Control Metric Positivity & Equilibrium):**
-The 2D GTOM pullback control metric $\mathcal{G}_{IJ}$ is strictly positive-definite
-on $(0, 1)^2$ and its Levi-Civita connection vanishes at the self-dual midpoint $(1/2, 1/2)$. -/
+/-- **Top-Level Theorem 1 (Control Metric Positivity & Equilibrium):** -/
 theorem top_level_11d_control_positivity
     {c_phi c_theta beta gamma lam5 Lam11 : ℝ}
     (hc_phi : 0 < c_phi) (hc_theta : 0 < c_theta)
@@ -43,9 +102,7 @@ theorem top_level_11d_control_positivity
    connection_equilibrium_at_half.1,
    connection_equilibrium_at_half.2⟩
 
-/-- **Top-Level Theorem 2 (Tachyon-Free Vacuum Stabilization):**
-The flux-stabilized $D_5$ vacuum $\lambda_5^*$ lies strictly inside $(0, 1)$ and both
-canonical moduli squared masses $m_5^2$ and $m_{11}^2$ are strictly positive. -/
+/-- **Top-Level Theorem 2 (Tachyon-Free Vacuum Stabilization):** -/
 theorem top_level_11d_tachyon_free_vacua
     {V5 V11 beta gamma c_phi c_theta nu p q : ℝ}
     (hV5 : 0 < V5) (hV11 : 0 < V11)
@@ -61,10 +118,7 @@ theorem top_level_11d_tachyon_free_vacua
    m5_sq_pos hV5 hb hg hc_phi hnu hp hq,
    m11_sq_pos hV11 hc_theta⟩
 
-/-- **Top-Level Theorem 3 (3-Form Flux Parity & M2/M5 Brane Loop Wrapping):**
-11D supergravity Chern–Simons parity inversion, $D_{11}$ flux minimization at $1/2$,
-DNT brane quantization, positive 1D GTOM loop tension, and sub-Planck BPS saturation
-hold across the bridge. -/
+/-- **Top-Level Theorem 3 (3-Form Flux Parity & M2/M5 Brane Loop Wrapping):** -/
 theorem top_level_11d_flux_and_branes
     {V11 T_M2 R_c kappa11 M Z c g : ℝ}
     (hV11 : 0 < V11) (hTM2 : 0 < T_M2) (hRc : 0 < R_c) (hk11 : 0 < kappa11)
@@ -81,9 +135,7 @@ theorem top_level_11d_flux_and_branes
    wrappedLoopTension_pos hTM2 hRc,
    bps_nonneg_of_abs_le hBPS⟩
 
-/-- **Top-Level Theorem 4 (10D/11D Dualities & 32-Supercharge SUSY Balance):**
-T-duality self-dual radius invariance, GTOM $D_{11}$ parity involution, $32 = 4 \times 8$
-supercharge factorization, and boson-fermion vacuum cancellation hold simultaneously. -/
+/-- **Top-Level Theorem 4 (10D/11D Dualities & 32-Supercharge SUSY Balance):** -/
 theorem top_level_11d_dualities_and_susy
     {alpha_prime R E_bos E_ferm : ℝ}
     (hR : R ≠ 0) (hRfix : R ^ 2 = alpha_prime)
@@ -95,9 +147,7 @@ theorem top_level_11d_dualities_and_susy
   have hfix := self_dual_fixed_points hR hRfix
   exact ⟨hfix.1, hfix.2.2, supercharge_factorization, susy_vacuum_energy_vanishes hSUSY⟩
 
-/-- **Top-Level Master Theorem (`top_level_gtom_11d_grand_closure`):**
-Root repository entry theorem unifying all five layers of the GTOM-11D
-Cross-Theory Correspondence Pipeline into a single machine-verified statement. -/
+/-- **Top-Level Master Theorem (`top_level_gtom_11d_grand_closure`):** -/
 theorem top_level_gtom_11d_grand_closure
     {c_phi c_theta beta gamma lam5 Lam11 : ℝ}
     {V5 V11 nu p q : ℝ}
