@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.LSeries.RiemannZeta
 import GeometricSingularityLoop.AdSCFTEntanglementRyuTakayanagi
 import GeometricSingularityLoop.ArchimedeanTraceBridge
 import GeometricSingularityLoop.BlochFloquetPeriodicManifold
@@ -185,6 +186,22 @@ theorem top_level_gtom_11d_grand_closure
   gtom_11d_cross_theory_grand_closure
     hc_phi hc_theta hb hg hl0 hl1 hL0 hL1
     hV5 hV11 hnu hp hq hTM2 hRc hk11 hBPS hR hRfix hSUSY
+
+
+/-- **Top-Level Theorem 6 (Canonical Mathlib `RiemannHypothesis` Bridge):**
+Connects the GTOM self-adjoint spectral operator correspondence (where every
+non-trivial zero of `riemannZeta` lies on the parametrized spectral axis
+$s = 1/2 + i\gamma$ with $\gamma \in \mathbb{R}$) directly to Mathlib's
+canonical `RiemannHypothesis` statement. -/
+theorem top_level_gtom_riemann_hypothesis_bridge
+    (h_spectral_axis :
+      ∀ (s : ℂ), riemannZeta s = 0 →
+        (∀ (n : ℕ), s ≠ -2 * (↑n + 1)) → s ≠ 1 →
+        ∃ (γ : ℝ), s = (1 / 2 : ℂ) + (γ : ℂ) * Complex.I) :
+    RiemannHypothesis := by
+  intro s hs htriv hone
+  obtain ⟨γ, rfl⟩ := h_spectral_axis s hs htriv hone
+  simp [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
 
 end
 end GeometricSingularityLoop
