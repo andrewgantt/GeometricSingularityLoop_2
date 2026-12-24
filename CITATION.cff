@@ -1,29 +1,32 @@
 cff-version: 1.2.0
-title: "General Theory of Mechanics (GTOM): 11-Dimensional Bifurcated Phase Framework & Lean 4 Formalization Suite"
-message: "If you use this software or preprint, please cite it using the metadata below."
+title: "General Theory of Mechanics: Continuous Parametric Singularity Loop and 11D Supergravity / M-Theory Cross-Theory Correspondence Pipeline"
+message: "If you use this software or Lean 4 formalization, please cite it using the metadata from this file."
 type: software
 authors:
-  - family-names: "Gantt"
-    given-names: "Andrew Casey"
-    email: "gantt.andrew@gmail.com"
-version: "1.9.1"
+  - given-names: Andrew Casey
+    family-names: Gantt
+    affiliation: "Independent Researcher, USA"
+repository-code: "https://github.com"
+url: "https://github.com"
+abstract: >-
+  Machine-verified Lean 4 / Mathlib formalization and symbolic/numerical audit
+  suite for the General Theory of Mechanics (GTOM), including the Continuous
+  Parametric Singularity Loop in Pure Complex Exponential (Euler) Form and the
+  5-layer GTOM-11D Cross-Theory Correspondence Pipeline bridging 11-dimensional
+  Supergravity and M-Theory compactifications to the 11D GTOM control manifold.
+keywords:
+  - general theory of mechanics
+  - lean4
+  - mathlib
+  - formal verification
+  - m-theory
+  - 11d supergravity
+  - Kaluza-Klein compactification
+  - singularity loop
+license: MIT
+version: 2.0.0-11d-bridge
 date-released: "2026-12-24"
-doi: "10.5281/zenodo.25610716"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25610716"
-    description: "11D GTOM Unified Preprint & Lean 4 Formalization Suite (v1.9.1)"
-  - type: doi
-    value: "10.5281/zenodo.24919222"
-    description: "Foundational GTOM Continuous Parametric Singularity Loop Preprint"
-  - type: doi
-    value: "10.5281/zenodo.25116801"
-    description: "GeometricSingularityLoop Lean 4 Archive"
-keywords:
-  - "General Theory of Mechanics"
-  - "GTOM"
-  - "Bifurcated One-Dimensional Physics"
-  - "11-Dimensional Manifold"
-  - "Lean 4"
-  - "Circuit QED"
-license: "CC-BY-4.0"
+    value: 10.5281/zenodo.24919222
+    description: "Zenodo Concept DOI for GeometricSingularityLoop"
