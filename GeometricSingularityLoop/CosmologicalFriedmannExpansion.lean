@@ -2,13 +2,10 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
 noncomputable section
 namespace GeometricSingularityLoop.CosmologicalExpansion
-
 def friedmannAccelerationFactor (G_const ρ w : ℝ) : ℝ :=
   -((4 * Real.pi * G_const * ρ) / 3) * (1 + 3 * w)
-
 theorem mod43_dark_energy_cosmic_acceleration
     (G_const ρ w : ℝ) (hG : 0 < G_const) (hρ : 0 < ρ) (hw : w < -(1 / 3 : ℝ)) :
     0 < friedmannAccelerationFactor G_const ρ w := by
@@ -19,5 +16,4 @@ theorem mod43_dark_energy_cosmic_acceleration
     linarith
   have h_eos : 1 + 3 * w < 0 := by linarith
   nlinarith
-
 end GeometricSingularityLoop.CosmologicalExpansion
