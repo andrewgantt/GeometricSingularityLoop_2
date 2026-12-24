@@ -1,0 +1,7 @@
+{"plugins": [],
+ "package": "GeometricSingularityLoop",
+ "options": {"pp.unicode.fun": true, "autoImplicit": false},
+ "name": "GeometricSingularityLoop.GuinandWeilContour",
+ "isModule": false,
+ "importArts": {},
+ "dynlibs": []}
