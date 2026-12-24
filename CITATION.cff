@@ -1,19 +1,29 @@
 cff-version: 1.2.0
-title: "Geometric Singularity Loop: Lean 4 Formalization of Critical-Line Symmetry, Explicit Weil Functionals, and Li Positivity Bounds"
-message: "If you use this Lean 4 formalization or companion preprint in your research, please cite it as below."
+title: "General Theory of Mechanics (GTOM): 11-Dimensional Bifurcated Phase Framework & Lean 4 Formalization Suite"
+message: "If you use this software or preprint, please cite it using the metadata below."
 type: software
 authors:
   - family-names: "Gantt"
-    given-names: "Andrew"
-version: "1.2.0"
-date-released: "2026-12-11"
-identifier: "PREPRINT-2026-GSL-01"
-license: "MIT"
+    given-names: "Andrew Casey"
+    email: "gantt.andrew@gmail.com"
+version: "1.9.1"
+date-released: "2026-12-24"
+doi: "10.5281/zenodo.25610716"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25610716"
+    description: "11D GTOM Unified Preprint & Lean 4 Formalization Suite (v1.9.1)"
+  - type: doi
+    value: "10.5281/zenodo.24919222"
+    description: "Foundational GTOM Continuous Parametric Singularity Loop Preprint"
+  - type: doi
+    value: "10.5281/zenodo.25116801"
+    description: "GeometricSingularityLoop Lean 4 Archive"
 keywords:
+  - "General Theory of Mechanics"
+  - "GTOM"
+  - "Bifurcated One-Dimensional Physics"
+  - "11-Dimensional Manifold"
   - "Lean 4"
-  - "Mathlib"
-  - "Riemann Hypothesis"
-  - "Weil Positivity"
-  - "Li's Criterion"
-  - "Formal Verification"
-  - "Analytic Number Theory"
+  - "Circuit QED"
+license: "CC-BY-4.0"

@@ -13,3 +13,5 @@ lake exe cache get
 lake build
 python3 verify_gram_weil_conjecture.py
 ```
+
+**Preprint DOI (v1.9.1):** [`10.5281/zenodo.25610716`](https://doi.org{NEW_DOI})
