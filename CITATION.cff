@@ -1,36 +1,34 @@
 cff-version: 1.2.0
-title: "General Theory of Mechanics: Continuous Parametric Singularity Loop, 11D M-Theory Correspondence, and 20 Top-Level Formalized Theorems"
-message: "If you use this software or Lean 4 formalization, please cite it using the metadata from this file."
+title: "GeometricSingularityLoop: General Theory of Mechanics (GTOM), 11D Bridge, and Unified RH/GRH Spectral Formalization"
+message: "If you use this Lean 4 formalization or preprint in your research, please cite it using the metadata below."
 type: software
 authors:
-  - given-names: Andrew Casey
-    family-names: Gantt
-    affiliation: "Independent Researcher, USA"
-repository-code: "https://github.com"
-url: "https://github.com"
-abstract: >-
-  Machine-verified Lean 4 / Mathlib formalization and symbolic/numerical audit
-  suite for the General Theory of Mechanics (GTOM), featuring 20 sorry-free
-  top-level repository theorems spanning the Continuous Parametric Singularity
-  Loop, 11D Supergravity and M-Theory compactification moduli correspondence,
-  Riemann Hypothesis and Generalized Riemann Hypothesis spectral bridges, 3D
-  Navier-Stokes regularity, Yang-Mills mass gap, Black Hole Page unitarity,
-  Slow-Roll Inflation, and Quantum Bell Non-Locality.
-keywords:
-  - general theory of mechanics
-  - lean4
-  - mathlib
-  - formal verification
-  - m-theory
-  - 11d supergravity
-  - riemann hypothesis
-  - generalized riemann hypothesis
-  - black hole thermodynamics
-  - singularity loop
-license: MIT
-version: 2.1.0-expanded-pillars
-date-released: "2026-12-24"
+  - family-names: Gantt
+    given-names: Andrew Casey
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24919222
-    description: "Zenodo Concept DOI for GeometricSingularityLoop"
+    description: "Concept DOI for GeometricSingularityLoop / PREPRINT-2026-GSL-01 on Zenodo"
+repository-code: "https://github.com"
+version: 2.2.0-rh-grh-bridge
+date-released: "2026-12-24"
+license: MIT
+keywords:
+  - lean4
+  - mathlib
+  - formal-verification
+  - general-theory-of-mechanics
+  - singularity-loop
+  - 11d-supergravity
+  - m-theory
+  - riemann-hypothesis
+  - generalized-riemann-hypothesis
+  - dirichlet-l-functions
+  - hilbert-polya
+abstract: >-
+  Lean 4 and Mathlib formalization of the General Theory of Mechanics (GTOM /
+  PREPRINT-2026-GSL-01), spanning parametric singularity loop geometry, Planck
+  energy conservation, 11-dimensional M-theory/supergravity bridge theorems,
+  helical and toroidal-solenoid electron projections, and a unified single-field
+  spectral bridge establishing full 5-endpoint parity with canonical Riemann
+  Hypothesis (RH) and Generalized Riemann Hypothesis (GRH) benchmarks.
