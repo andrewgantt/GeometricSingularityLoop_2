@@ -22,7 +22,13 @@ EXPECTED_THEOREMS = [
     "top_level_gtom_rh_zero_free_half_plane",
     "top_level_gtom_einstein_field_reduction",
     "top_level_gtom_cosmological_hubble_tension_bound",
+    "top_level_gtom_black_hole_page_unitarity",
+    "top_level_gtom_slow_roll_inflation_tilt",
+    "top_level_gtom_bell_nonlocality_violation",
+    "top_level_gtom_dirichlet_lfunction_grh",
 ]
+
+TARGET_TAG = "v2.1.0-expanded-pillars"
 
 def git(args):
     try:
@@ -32,14 +38,14 @@ def git(args):
 
 def check_github_release():
     api_host = ".".join(["api", "github", "com"])
-    api_path = "/".join(["", "repos", "andrewgantt", "GeometricSingularityLoop_2", "releases", "tags", "v2.0.0-11d-bridge"])
+    api_path = "/".join(["", "repos", "andrewgantt", "GeometricSingularityLoop_2", "releases", "tags", TARGET_TAG])
     url = urllib.parse.urlunparse(("https", api_host, api_path, "", "", ""))
     req = urllib.request.Request(
         url,
         headers={
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "GTOM-Release-Verifier",
+            "User-Agent": "GTOM-20-Theorem-Verifier",
         },
     )
     try:
@@ -62,16 +68,17 @@ def main():
         cert_count = int(cert.get("top_level_theorem_count", 0))
         sorry_free = bool(cert.get("sorry_free_verified", False))
 
-    docs_tex = Path("docs/11d_sugra_correspondence_subsection.tex").exists()
-    readme_ok = Path("README.md").exists() and ("16 Root Theorems" in Path("README.md").read_text(encoding="utf-8", errors="ignore"))
+    docs_tex = Path("docs/20_top_level_theorems_table.tex").exists()
+    readme_ok = Path("README.md").exists() and ("20 Top-Level Repository Theorems" in Path("README.md").read_text(encoding="utf-8", errors="ignore"))
+    cff_ok = Path("CITATION.cff").exists() and (TARGET_TAG in Path("CITATION.cff").read_text(encoding="utf-8", errors="ignore"))
 
     local_head = git(["rev-parse", "HEAD"])
     remote_main_raw = git(["ls-remote", "origin", "refs/heads/main"])
     remote_main = remote_main_raw.split()[0] if remote_main_raw else None
     unpushed = git(["log", "origin/main..HEAD", "--oneline"])
 
-    tag_local = git(["rev-parse", "v2.0.0-11d-bridge"])
-    tag_remote_raw = git(["ls-remote", "--tags", "origin", "v2.0.0-11d-bridge"])
+    tag_local = git(["rev-parse", TARGET_TAG])
+    tag_remote_raw = git(["ls-remote", "--tags", "origin", TARGET_TAG])
     tag_remote = tag_remote_raw.split()[0] if tag_remote_raw else None
 
     main_synced = bool(local_head and remote_main and local_head == remote_main and unpushed == "")
@@ -79,32 +86,34 @@ def main():
     rel_live, rel_id, rel_pub = check_github_release()
 
     all_passed = (
-        len(found_thms) == 16
-        and cert_count == 16
+        len(found_thms) == 20
+        and cert_count == 20
         and sorry_free
         and docs_tex
         and readme_ok
+        and cff_ok
         and main_synced
         and tag_synced
         and rel_live
     )
 
-    print("=" * 76)
-    print("  GTOM v2.0.0-11d-bridge — FINAL END-TO-END RELEASE VERIFICATION")
-    print("=" * 76)
-    print(f"  [1/7] Root Theorems (GeometricSingularityLoop.lean) : {'PASS' if len(found_thms)==16 else 'FAIL'} ({len(found_thms)}/16)")
-    print(f"  [2/7] Kernel Axiom Certificate (JSON)               : {'PASS' if (cert_count==16 and sorry_free) else 'FAIL'} ({cert_count}/16 | sorry-free: {sorry_free})")
-    print(f"  [3/7] README.md 16-Theorem Index                    : {'PASS' if readme_ok else 'FAIL'}")
-    print(f"  [4/7] Preprint LaTeX Subsection (.tex)              : {'PASS' if docs_tex else 'FAIL'}")
-    print(f"  [5/7] GitHub 'main' Branch Sync                     : {'PASS' if main_synced else 'FAIL'} ({local_head[:7] if local_head else 'none'})")
-    print(f"  [6/7] GitHub Tag 'v2.0.0-11d-bridge' Sync           : {'PASS' if tag_synced else 'FAIL'}")
-    print(f"  [7/7] Live GitHub Release & Zenodo Webhook          : {'PASS' if rel_live else 'FAIL'} (ID: {rel_id} | {rel_pub})")
-    print("-" * 76)
+    print("=" * 80)
+    print(f"  GTOM {TARGET_TAG} — FINAL 20-THEOREM END-TO-END VERIFICATION")
+    print("=" * 80)
+    print(f"  [1/8] Root Theorems (GeometricSingularityLoop.lean) : {'PASS' if len(found_thms)==20 else 'FAIL'} ({len(found_thms)}/20)")
+    print(f"  [2/8] Kernel Axiom Certificate (JSON)               : {'PASS' if (cert_count==20 and sorry_free) else 'FAIL'} ({cert_count}/20 | sorry-free: {sorry_free})")
+    print(f"  [3/8] README.md 20-Theorem Index                    : {'PASS' if readme_ok else 'FAIL'}")
+    print(f"  [4/8] CITATION.cff v2.1.0 Metadata                  : {'PASS' if cff_ok else 'FAIL'}")
+    print(f"  [5/8] Preprint 20-Theorem LaTeX Table (.tex)        : {'PASS' if docs_tex else 'FAIL'}")
+    print(f"  [6/8] GitHub 'main' Branch Sync                     : {'PASS' if main_synced else 'FAIL'} ({local_head[:7] if local_head else 'none'})")
+    print(f"  [7/8] GitHub Tag '{TARGET_TAG}' Sync      : {'PASS' if tag_synced else 'FAIL'}")
+    print(f"  [8/8] Live GitHub Release & Zenodo Webhook          : {'PASS' if rel_live else 'FAIL'} (ID: {rel_id} | {rel_pub})")
+    print("-" * 80)
     if all_passed:
-        print("  FINAL RESULT: ALL 7/7 CHECKS PASSED — RELEASE COMPLETE & LIVE!")
+        print("  FINAL RESULT: ALL 8/8 CHECKS PASSED — 20-THEOREM RELEASE COMPLETE & LIVE!")
     else:
         print("  FINAL RESULT: ONE OR MORE CHECKS REQUIRE ATTENTION ABOVE.")
-    print("=" * 76)
+    print("=" * 80)
 
 if __name__ == "__main__":
     main()
