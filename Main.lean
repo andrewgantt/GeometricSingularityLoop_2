@@ -11,6 +11,9 @@ axiom dependencies via `#print axioms`.
 
 section VerificationChecks
 
+#check @GeometricSingularityLoop.riemannHypothesis_of_rvm_master_suite
+#check @GeometricSingularityLoop.SquareSummableWeilMasterRealization.automaticRvmTailCert
+#check @GeometricSingularityLoop.SquareSummableWeilMasterRealization.toRvmMasterSuite
 #check @GeometricSingularityLoop.square_summable_master_closure
 #check @GeometricSingularityLoop.canonical_hadamard_master_closure
 #check @GeometricSingularityLoop.quadratic_tail_competitive_master_closure
@@ -38,6 +41,8 @@ end VerificationChecks
 
 section AxiomAudit
 
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_rvm_master_suite
+#print axioms GeometricSingularityLoop.SquareSummableWeilMasterRealization.automaticRvmTailCert
 #print axioms GeometricSingularityLoop.square_summable_master_closure
 #print axioms GeometricSingularityLoop.realIntervalZetaNonvanishing
 #print axioms GeometricSingularityLoop.critical_strip_zero_im_ne_zero

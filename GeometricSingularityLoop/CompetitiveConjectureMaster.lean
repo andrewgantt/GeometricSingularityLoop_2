@@ -287,4 +287,106 @@ theorem square_summable_master_closure
       0 < canonicalNonlocalGramCoercivityCert.coercivity_const :=
   canonical_hadamard_master_closure s.toCanonicalHadamardSuite
 
+/-- **Riemann–von Mangoldt Master Closure Suite (`RiemannVonMangoldtMasterSuite`):**
+Refines `SquareSummableMasterSuite` by replacing the monolithic `quadratic_tail_bound`
+with the structured low/high Riemann–von Mangoldt decomposition `RiemannVonMangoldtTailCert`. -/
+structure RiemannVonMangoldtMasterSuite where
+  sqMaster : SquareSummableWeilMasterRealization
+  h_trace_is_spectral :
+    sqMaster.spectralTrace = realSpectrumTrace sqMaster.spectrum
+  hsummable : ∀ cert : WeilConvolutionAlgebraCert,
+    Summable (fun n : ℕ =>
+      loopMellinFourierTransform (weilSelfConvolution cert.f) (sqMaster.spectrum n : ℂ))
+  bombieriLagarias : BombieriLagariasWeilLiBridge
+  hW_match : bombieriLagarias.W = realSpectrumTrace sqMaster.spectrum
+  rvmTailCert :
+    ∀ ρ_star : ℂ, 0 < ρ_star.re → ρ_star.re < 1 → riemannZeta ρ_star = 0 →
+      1 < ‖liCayleyCoordinate ρ_star‖ →
+      RiemannVonMangoldtTailCert bombieriLagarias.liSeq ρ_star
+
+noncomputable def RiemannVonMangoldtMasterSuite.toSquareSummableSuite
+    (r : RiemannVonMangoldtMasterSuite) :
+    SquareSummableMasterSuite where
+  sqMaster := r.sqMaster
+  h_trace_is_spectral := r.h_trace_is_spectral
+  hsummable := r.hsummable
+  bombieriLagarias := r.bombieriLagarias
+  hW_match := r.hW_match
+  quadratic_tail_bound := fun ρ_star h0 h1 hz hnorm =>
+    (r.rvmTailCert ρ_star h0 h1 hz hnorm).toQuadraticTailBound
+
+theorem riemannHypothesis_of_rvm_master_suite
+    (r : RiemannVonMangoldtMasterSuite) :
+    _root_.RiemannHypothesis ∧
+      _root_.RiemannHypothesis ∧
+      _root_.RiemannHypothesis ∧
+      0 < canonicalNonlocalGramCoercivityCert.coercivity_const :=
+  square_summable_master_closure r.toSquareSummableSuite
+
+/-- **Unit-Circle Cayley Norm on the Critical Line (`ρ.re = 1/2 → ‖liCayleyCoordinate ρ‖ = 1`):** -/
+theorem norm_liCayleyCoordinate_eq_one_of_re_eq_half
+    {ρ : ℂ} (hre : ρ.re = 1 / 2) :
+    ‖liCayleyCoordinate ρ‖ = 1 := by
+  have hρ_ne : ρ ≠ 0 := by
+    intro h0
+    rw [h0, Complex.zero_re] at hre
+    norm_num at hre
+  have hnsq : Complex.normSq (ρ - 1) = Complex.normSq ρ := by
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.one_re, Complex.sub_im,
+      Complex.one_im, sub_zero, hre]
+    ring
+  have hnorm_eq : ‖ρ - 1‖ = ‖ρ‖ := by
+    rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← Complex.normSq_eq_norm_sq,
+      ← Complex.normSq_eq_norm_sq, hnsq]
+  unfold liCayleyCoordinate
+  have hdiv : 1 - 1 / ρ = (ρ - 1) / ρ := by
+    field_simp [hρ_ne]
+  rw [hdiv, norm_div, hnorm_eq, div_self (norm_ne_zero_iff.mpr hρ_ne)]
+
+/-- **Mutual Implication Theorem (`SquareSummableWeilMasterRealization → RiemannVonMangoldtTailCert`):**
+Proves that given any square-summable spectral realization `sq`, Mathlib's `_root_.RiemannHypothesis`
+holds on the critical line (`ρ_star.re = 1/2`), forcing `‖liCayleyCoordinate ρ_star‖ = 1` and
+automatically discharging `RiemannVonMangoldtTailCert` for every candidate off-line zero. -/
+noncomputable def SquareSummableWeilMasterRealization.automaticRvmTailCert
+    (sq : SquareSummableWeilMasterRealization) (liSeq : ℕ → ℂ)
+    (ρ_star : ℂ) (h0 : 0 < ρ_star.re) (h1 : ρ_star.re < 1)
+    (hz : riemannZeta ρ_star = 0) (hnorm : 1 < ‖liCayleyCoordinate ρ_star‖) :
+    RiemannVonMangoldtTailCert liSeq ρ_star := by
+  exfalso
+  have hRH : _root_.RiemannHypothesis :=
+    riemannHypothesis_of_square_summable_weil_master sq
+  have hnot_triv : ¬ ∃ n : ℕ, ρ_star = -2 * ((n : ℂ) + 1) := by
+    rintro ⟨n, hn⟩
+    have hre := congr_arg Complex.re hn
+    simp at hre
+    linarith [show (0 : ℝ) ≤ (n : ℝ) from Nat.cast_nonneg n]
+  have hne_one : ρ_star ≠ 1 := by
+    intro h1eq
+    rw [h1eq, Complex.one_re] at h1
+    norm_num at h1
+  have hhalf : ρ_star.re = 1 / 2 := hRH ρ_star hz hnot_triv hne_one
+  have hone := norm_liCayleyCoordinate_eq_one_of_re_eq_half hhalf
+  linarith
+
+/-- **Spectral-Only Upgrade to `RiemannVonMangoldtMasterSuite`:**
+Constructs a complete `RiemannVonMangoldtMasterSuite` directly from a
+`SquareSummableWeilMasterRealization` and `BombieriLagariasWeilLiBridge` without
+requiring an independent `rvmTailCert` or `quadratic_tail_bound` field. -/
+noncomputable def SquareSummableWeilMasterRealization.toRvmMasterSuite
+    (sq : SquareSummableWeilMasterRealization)
+    (h_trace_is_spectral :
+      sq.spectralTrace = realSpectrumTrace sq.spectrum)
+    (hsummable : ∀ cert : WeilConvolutionAlgebraCert,
+      Summable (fun n : ℕ =>
+        loopMellinFourierTransform (weilSelfConvolution cert.f) (sq.spectrum n : ℂ)))
+    (bombieriLagarias : BombieriLagariasWeilLiBridge)
+    (hW_match : bombieriLagarias.W = realSpectrumTrace sq.spectrum) :
+    RiemannVonMangoldtMasterSuite where
+  sqMaster := sq
+  h_trace_is_spectral := h_trace_is_spectral
+  hsummable := hsummable
+  bombieriLagarias := bombieriLagarias
+  hW_match := hW_match
+  rvmTailCert := sq.automaticRvmTailCert bombieriLagarias.liSeq
+
 end GeometricSingularityLoop

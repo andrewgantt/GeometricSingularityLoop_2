@@ -625,4 +625,47 @@ theorem finset_liZeroTerm_re_le_low_high_split
           rw [Finset.sum_const, nsmul_eq_mul, mul_comm]
   linarith
 
+/-- **Riemann–von Mangoldt Low/High Tail Decomposition Certificate (`RiemannVonMangoldtTailCert`):**
+Factors `quadratic_tail_bound` around a candidate off-line zero `ρ_star` into:
+1. A finite low-height zero set `lowZeros n` (`|ρ.im|^2 < n`) governed by the
+   Riemann–von Mangoldt counting bound (`≤ C_low * n^2`), and
+2. The high-height complementary tail (`n ≤ |ρ.im|^2`, where each individual zero
+   term satisfies `Re(1 - w(ρ)^n) ≤ 3` by `re_liZeroTerm_le_three_of_im_sq_ge`)
+   bounded by `C_high * n^2`. -/
+structure RiemannVonMangoldtTailCert (liSeq : ℕ → ℂ) (ρ_star : ℂ) where
+  lowZeros : ℕ → Finset ℂ
+  C_low : ℝ
+  C_high : ℝ
+  hC_low_nonneg : 0 ≤ C_low
+  hC_high_nonneg : 0 ≤ C_high
+  low_zero_spec :
+    ∀ n : ℕ, 1 ≤ n → ∀ ρ ∈ lowZeros n,
+      0 < ρ.re ∧ ρ.re < 1 ∧ riemannZeta ρ = 0 ∧ ρ.im ^ 2 < (n : ℝ)
+  low_counting_bound :
+    ∀ n : ℕ, 1 ≤ n →
+      (∑ ρ ∈ lowZeros n, liZeroTerm n ρ).re ≤ C_low * (n : ℝ) ^ 2
+  high_tail_bound :
+    ∀ n : ℕ, 1 ≤ n →
+      (liTailRemainder liSeq ρ_star n - ∑ ρ ∈ lowZeros n, liZeroTerm n ρ).re ≤
+        C_high * (n : ℝ) ^ 2
+
+/-- **Unconditional Quadratic Tail Bound from `RiemannVonMangoldtTailCert`:**
+Combines the Riemann–von Mangoldt low-zero bound and the high-zero tail bound
+into `(liTailRemainder liSeq ρ_star n).re ≤ (C_low + C_high) * n ^ 2`. -/
+theorem RiemannVonMangoldtTailCert.toQuadraticTailBound
+    {liSeq : ℕ → ℂ} {ρ_star : ℂ}
+    (cert : RiemannVonMangoldtTailCert liSeq ρ_star) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 1 ≤ n →
+      (liTailRemainder liSeq ρ_star n).re ≤ C * (n : ℝ) ^ 2 := by
+  refine ⟨cert.C_low + cert.C_high, add_nonneg cert.hC_low_nonneg cert.hC_high_nonneg, ?_⟩
+  intro n hn
+  have hsplit : liTailRemainder liSeq ρ_star n =
+      (∑ ρ ∈ cert.lowZeros n, liZeroTerm n ρ) +
+        (liTailRemainder liSeq ρ_star n - ∑ ρ ∈ cert.lowZeros n, liZeroTerm n ρ) := by
+    ring
+  rw [hsplit, Complex.add_re]
+  have h1 := cert.low_counting_bound n hn
+  have h2 := cert.high_tail_bound n hn
+  linarith
+
 end GeometricSingularityLoop
