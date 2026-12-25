@@ -2,6 +2,7 @@ module
 
 public import GeometricSingularityLoop.TwistedContinuumGRH
 public import GeometricSingularityLoop.WeilPrimeOrbitTrace
+public import GeometricSingularityLoop.WeilExplicitFunctional
 public import GeometricSingularityLoop.XiFredholmAndWeilTrace
 public import GeometricSingularityLoop.XiFredholmBridge
 public import GeometricSingularityLoop.TwistedOperatorSplit
