@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.NumberTheory.Chebyshev
 public import GeometricSingularityLoop.ExplicitWeilMaster
 
@@ -111,6 +112,164 @@ theorem vonMangoldt_abel_summation
 theorem chebyshev_psi_le_primeCounting_mul_log (N : ℕ) :
     psi (N : ℝ) ≤ (Nat.primeCounting N : ℝ) * Real.log (N : ℝ) :=
   Chebyshev.psi_le_primeCounting_mul_log N
+
+
+/-- **Infinite Guinand–Weil Prime-Orbit Trace (`∑' n, (Λ(n+1)/√(n+1)) (f(log(n+1)) + f(-log(n+1)))`):** -/
+noncomputable def tsumVonMangoldtPrimeOrbit (f : ℝ → ℂ) : ℂ :=
+  ∑' n : ℕ,
+    (((Λ (n + 1) / Real.sqrt ((n + 1 : ℕ) : ℝ) : ℝ) : ℂ)) *
+      (f (Real.log ((n + 1 : ℕ) : ℝ)) + f (-Real.log ((n + 1 : ℕ) : ℝ)))
+
+/-- **Unconditional Convergence of Dirichlet von Mangoldt Series for `σ > 1`:**
+Proves via `ArithmeticFunction.vonMangoldt_le_log` and `Real.log_le_rpow_div`
+that `∑' n : ℕ, Λ (n + 1) / ((n + 1 : ℕ) : ℝ) ^ σ` converges unconditionally
+for every real `σ > 1`. -/
+theorem summable_vonMangoldt_div_rpow
+    {σ : ℝ} (hσ : 1 < σ) :
+    Summable (fun n : ℕ => Λ (n + 1) / ((n + 1 : ℕ) : ℝ) ^ σ) := by
+  set ε : ℝ := (σ - 1) / 2
+  have hε : 0 < ε := half_pos (sub_pos.mpr hσ)
+  have hp : 1 < 1 + ε := by linarith
+  have h_pseries : Summable (fun k : ℕ => ((k : ℝ) ^ (1 + ε))⁻¹) :=
+    Real.summable_nat_rpow_inv.mpr hp
+  have h_shift : Summable (fun n : ℕ => (((n + 1 : ℕ) : ℝ) ^ (1 + ε))⁻¹) :=
+    h_pseries.comp_injective (fun a b h => by omega)
+  have h_dom : Summable (fun n : ℕ => (1 / ε) * (((n + 1 : ℕ) : ℝ) ^ (1 + ε))⁻¹) :=
+    h_shift.mul_left (1 / ε)
+  refine Summable.of_nonneg_of_le
+    (fun n => div_nonneg ArithmeticFunction.vonMangoldt_nonneg
+      (Real.rpow_nonneg (by positivity) _))
+    (fun n => ?_) h_dom
+  set x : ℝ := ((n + 1 : ℕ) : ℝ)
+  have hx_pos : 0 < x := by unfold x; positivity
+  have hx_ge1 : 1 ≤ x := by
+    unfold x
+    exact_mod_cast (show 1 ≤ n + 1 by omega)
+  have hΛ_le : Λ (n + 1) ≤ Real.log x :=
+    ArithmeticFunction.vonMangoldt_le_log
+  have hlog_le : Real.log x ≤ x ^ ε / ε :=
+    Real.log_le_rpow_div hx_pos.le hε
+  have hnum : Λ (n + 1) ≤ x ^ ε / ε := le_trans hΛ_le hlog_le
+  have hpow_pos : 0 < x ^ σ := Real.rpow_pos_of_pos hx_pos σ
+  have hpow_split : x ^ σ = x ^ ε * x ^ (1 + ε) := by
+    rw [← Real.rpow_add hx_pos]
+    congr 1
+    unfold ε
+    ring
+  calc Λ (n + 1) / x ^ σ
+      ≤ (x ^ ε / ε) / x ^ σ := div_le_div_of_nonneg_right hnum hpow_pos.le
+    _ = (x ^ ε / ε) / (x ^ ε * x ^ (1 + ε)) := by rw [hpow_split]
+    _ = (1 / ε) * (x ^ (1 + ε))⁻¹ := by
+        have hxe_ne : x ^ ε ≠ 0 := (Real.rpow_pos_of_pos hx_pos ε).ne'
+        have hx1e_ne : x ^ (1 + ε) ≠ 0 := (Real.rpow_pos_of_pos hx_pos (1 + ε)).ne'
+        have hε_ne : ε ≠ 0 := hε.ne'
+        field_simp [hxe_ne, hx1e_ne, hε_ne]
+
+/-- **Unconditional Convergence of GTOM Prime-Orbit Trace for Exponentially Decaying Tests (`δ > 1/2`):**
+Proves with zero external hypotheses that whenever a test function `f : ℝ → ℂ`
+satisfies `‖f u‖ ≤ C * Real.exp (-δ * |u|)` for some `δ > 1/2` and `C ≥ 0`,
+the full infinite Guinand–Weil prime-orbit series `tsumVonMangoldtPrimeOrbit f`
+converges unconditionally (`Summable`). -/
+theorem summable_vonMangoldt_primeOrbit_of_exp_decay
+    {f : ℝ → ℂ} {C δ : ℝ} (hδ : 1 / 2 < δ)
+    (hf : ∀ u : ℝ, ‖f u‖ ≤ C * Real.exp (-δ * |u|)) :
+    Summable (fun n : ℕ =>
+      (((Λ (n + 1) / Real.sqrt ((n + 1 : ℕ) : ℝ) : ℝ) : ℂ)) *
+        (f (Real.log ((n + 1 : ℕ) : ℝ)) + f (-Real.log ((n + 1 : ℕ) : ℝ)))) := by
+  have hσ : 1 < δ + 1 / 2 := by linarith
+  have h_dom : Summable (fun n : ℕ => (2 * C) * (Λ (n + 1) / ((n + 1 : ℕ) : ℝ) ^ (δ + 1 / 2))) :=
+    (summable_vonMangoldt_div_rpow hσ).mul_left (2 * C)
+  refine Summable.of_norm_bounded h_dom fun n => ?_
+  set x : ℝ := ((n + 1 : ℕ) : ℝ)
+  have hx_pos : 0 < x := by unfold x; positivity
+  have hx_ge1 : 1 ≤ x := by
+    unfold x
+    exact_mod_cast (show 1 ≤ n + 1 by omega)
+  have hlog_nonneg : 0 ≤ Real.log x := Real.log_nonneg hx_ge1
+  have hw_nonneg : 0 ≤ Λ (n + 1) / Real.sqrt x :=
+    div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg x)
+  have hf_pos : ‖f (Real.log x)‖ ≤ C * x ^ (-δ) := by
+    calc ‖f (Real.log x)‖
+        ≤ C * Real.exp (-δ * |Real.log x|) := hf (Real.log x)
+      _ = C * Real.exp (Real.log x * (-δ)) := by
+          rw [abs_of_nonneg hlog_nonneg]; ring_nf
+      _ = C * x ^ (-δ) := by
+          rw [← Real.rpow_def_of_pos hx_pos (-δ)]
+  have hf_neg : ‖f (-Real.log x)‖ ≤ C * x ^ (-δ) := by
+    calc ‖f (-Real.log x)‖
+        ≤ C * Real.exp (-δ * |-Real.log x|) := hf (-Real.log x)
+      _ = C * Real.exp (Real.log x * (-δ)) := by
+          rw [abs_neg, abs_of_nonneg hlog_nonneg]; ring_nf
+      _ = C * x ^ (-δ) := by
+          rw [← Real.rpow_def_of_pos hx_pos (-δ)]
+  have hpair_norm : ‖f (Real.log x) + f (-Real.log x)‖ ≤ 2 * C * x ^ (-δ) := by
+    calc ‖f (Real.log x) + f (-Real.log x)‖
+        ≤ ‖f (Real.log x)‖ + ‖f (-Real.log x)‖ := norm_add_le _ _
+      _ ≤ C * x ^ (-δ) + C * x ^ (-δ) := add_le_add hf_pos hf_neg
+      _ = 2 * C * x ^ (-δ) := by ring
+  have hpow_rel : x ^ (-δ) / Real.sqrt x = (x ^ (δ + 1 / 2))⁻¹ := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_sub hx_pos, ← Real.rpow_neg hx_pos.le]
+    congr 1
+    ring
+  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hw_nonneg]
+  calc (Λ (n + 1) / Real.sqrt x) * ‖f (Real.log x) + f (-Real.log x)‖
+      ≤ (Λ (n + 1) / Real.sqrt x) * (2 * C * x ^ (-δ)) :=
+        mul_le_mul_of_nonneg_left hpair_norm hw_nonneg
+    _ = (2 * C) * (Λ (n + 1) * (x ^ (-δ) / Real.sqrt x)) := by ring
+    _ = (2 * C) * (Λ (n + 1) / x ^ (δ + 1 / 2)) := by
+        rw [hpow_rel, ← div_eq_mul_inv]
+
+
+/-- **Non-Prime-Power Vanishing of GTOM Prime-Orbit Terms:**
+Proves unconditionally from `ArithmeticFunction.vonMangoldt_eq_zero_iff` that
+every integer `n` that is not a prime power (`¬ IsPrimePow n`) contributes
+strictly `0` to the Guinand–Weil prime-orbit functional. -/
+theorem vonMangoldt_primeOrbit_term_eq_zero_of_not_isPrimePow
+    {n : ℕ} (hn : ¬ IsPrimePow n) (f : ℝ → ℂ) :
+    (((Λ n / Real.sqrt (n : ℝ) : ℝ) : ℂ)) *
+      (f (Real.log (n : ℝ)) + f (-Real.log (n : ℝ))) = 0 := by
+  have hΛ : Λ n = 0 := ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr hn
+  simp [hΛ]
+
+/-- **Exact Prime-Power Orbit Weight (`Λ(p^k) / √(p^k) = log p / p^(k/2)`):** -/
+theorem vonMangoldt_prime_pow_div_sqrt
+    {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
+    Λ (p ^ k) / Real.sqrt ((p ^ k : ℕ) : ℝ) =
+      Real.log (p : ℝ) / (p : ℝ) ^ ((k : ℝ) / 2) := by
+  have hk0 : k ≠ 0 := by omega
+  rw [ArithmeticFunction.vonMangoldt_apply_pow hk0, ArithmeticFunction.vonMangoldt_apply_prime hp]
+  congr 1
+  have hp_nonneg : (0 : ℝ) ≤ (p : ℝ) := Nat.cast_nonneg p
+  rw [Nat.cast_pow, Real.sqrt_eq_rpow, ← Real.rpow_natCast (p : ℝ) k,
+    ← Real.rpow_mul hp_nonneg]
+  congr 1
+  ring
+
+/-- **Exact Prime-Power Guinand–Weil Orbit Term (`(log p / p^(k/2)) * (f(k log p) + f(-k log p))`):** -/
+theorem vonMangoldt_prime_pow_orbit_term
+    {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) (f : ℝ → ℂ) :
+    (((Λ (p ^ k) / Real.sqrt ((p ^ k : ℕ) : ℝ) : ℝ) : ℂ)) *
+      (f (Real.log ((p ^ k : ℕ) : ℝ)) + f (-Real.log ((p ^ k : ℕ) : ℝ))) =
+      (((Real.log (p : ℝ) / (p : ℝ) ^ ((k : ℝ) / 2) : ℝ) : ℂ)) *
+        (f ((k : ℝ) * Real.log (p : ℝ)) + f (-((k : ℝ) * Real.log (p : ℝ)))) := by
+  rw [vonMangoldt_prime_pow_div_sqrt hp hk]
+  have hlog : Real.log ((p ^ k : ℕ) : ℝ) = (k : ℝ) * Real.log (p : ℝ) := by
+    rw [Nat.cast_pow, Real.log_pow]
+  rw [hlog]
+
+/-- **Prime-Power Filter Identity for Truncated GTOM Prime-Orbit Sums:** -/
+theorem vonMangoldtPrimeOrbitSum_eq_sum_filter_isPrimePow
+    (N : ℕ) (f : ℝ → ℂ) :
+    vonMangoldtPrimeOrbitSum N f =
+      ∑ n ∈ (Finset.Icc 1 N).filter IsPrimePow,
+        (((Λ n / Real.sqrt (n : ℝ) : ℝ) : ℂ)) *
+          (f (Real.log (n : ℝ)) + f (-Real.log (n : ℝ))) := by
+  unfold vonMangoldtPrimeOrbitSum
+  rw [Finset.sum_filter]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  split_ifs with hpp
+  · rfl
+  · exact vonMangoldt_primeOrbit_term_eq_zero_of_not_isPrimePow hpp f
 
 end GeometricSingularityLoop
 

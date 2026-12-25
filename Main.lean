@@ -37,6 +37,14 @@ section VerificationChecks
 #check @GeometricSingularityLoop.BombieriLagariasWeilLiBridge.toAllOrdersLiPositivity
 #check @GeometricSingularityLoop.canonicalNonlocalGramCoercivityCert
 
+
+-- 6. Unconditional Prime-Orbit Mellin & Chebyshev Bridge (Module 84)
+#check @GeometricSingularityLoop.summable_vonMangoldt_div_rpow
+#check @GeometricSingularityLoop.summable_vonMangoldt_primeOrbit_of_exp_decay
+#check @GeometricSingularityLoop.vonMangoldt_abel_summation
+#check @GeometricSingularityLoop.vonMangoldt_prime_pow_orbit_term
+#check @GeometricSingularityLoop.vonMangoldtPrimeOrbitSum_eq_sum_filter_isPrimePow
+
 end VerificationChecks
 
 section AxiomAudit
@@ -50,6 +58,12 @@ section AxiomAudit
 #print axioms GeometricSingularityLoop.exists_ge_phase_aligned_pow_re
 #print axioms GeometricSingularityLoop.finset_liZeroTerm_re_le_low_high_split
 #print axioms GeometricSingularityLoop.realSpectrumTrace_weilPositivityHolds
+
+#print axioms GeometricSingularityLoop.summable_vonMangoldt_div_rpow
+#print axioms GeometricSingularityLoop.summable_vonMangoldt_primeOrbit_of_exp_decay
+#print axioms GeometricSingularityLoop.vonMangoldt_abel_summation
+#print axioms GeometricSingularityLoop.vonMangoldt_prime_pow_orbit_term
+#print axioms GeometricSingularityLoop.vonMangoldtPrimeOrbitSum_eq_sum_filter_isPrimePow
 
 end AxiomAudit
 
