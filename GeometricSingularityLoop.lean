@@ -1,6 +1,8 @@
 module
 
 public import GeometricSingularityLoop.TwistedContinuumGRH
+public import GeometricSingularityLoop.DirichletOrthogonalityWeilFilter
+public import GeometricSingularityLoop.ChebyshevPrimeOrbitMellinBridge
 public import GeometricSingularityLoop.WeilPrimeOrbitTrace
 public import GeometricSingularityLoop.WeilExplicitFunctional
 public import GeometricSingularityLoop.TwistedWeilExplicitFunctional
@@ -542,4 +544,3 @@ theorem hilbertPolyaBridge_implies_twistedModOne_and_RH
   ⟨hHyp.toTwistedModOne, gsl_canonical_riemann_hypothesis_of_twisted hHyp.toTwistedModOne⟩
 
 end GeometricSingularityLoop
-public import GeometricSingularityLoop.ChebyshevPrimeOrbitMellinBridge
