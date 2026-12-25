@@ -1,8 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.QCDAsymptoticFreedom
 def qcdBeta0 (N_f : ℕ) : ℝ := 11 - (2 / 3 : ℝ) * (N_f : ℝ)
@@ -20,3 +25,5 @@ theorem mod55_running_alpha_s_positive
   have hlog := Real.log_pos ((one_lt_div hΛ).mpr hQ)
   exact div_pos (by linarith [Real.pi_pos]) (mul_pos hβ0 hlog)
 end GeometricSingularityLoop.QCDAsymptoticFreedom
+
+end

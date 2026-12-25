@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.CosmologicalInflation
 
@@ -21,15 +26,17 @@ theorem slowRollEpsilon_nonneg (M_P V V_prime : ℝ) :
   exact mul_nonneg h1 h2
 
 theorem inflation_red_tilt_regime {eps eta : ℝ}
-    (heps : 0 < eps) (heta : eta < 3 * eps) :
+    (_heps : 0 < eps) (heta : eta < 3 * eps) :
     scalarSpectralTilt eps eta < 1 := by
   unfold scalarSpectralTilt
   linarith
 
-theorem tensorToScalar_consistency {eps : ℝ} (heps : 0 ≤ eps) :
+theorem tensorToScalar_consistency {eps : ℝ} (_heps : 0 ≤ eps) :
     0 ≤ tensorToScalarRatio eps := by
   unfold tensorToScalarRatio
   linarith
 
 end
 end GeometricSingularityLoop.CosmologicalInflation
+
+end

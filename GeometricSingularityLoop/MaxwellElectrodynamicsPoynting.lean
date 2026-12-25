@@ -1,6 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.MaxwellElectrodynamics
@@ -17,3 +22,5 @@ theorem mod48_em_energy_density_strict_pos_E
   linarith
 
 end GeometricSingularityLoop.MaxwellElectrodynamics
+
+end

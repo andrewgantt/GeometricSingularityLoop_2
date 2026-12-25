@@ -1,8 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.SpectralZeta
@@ -19,3 +24,5 @@ theorem mod39_casimir_energy_negative (hbar_c L : ℝ) (h_hc : 0 < hbar_c) (h_L 
   linarith
 
 end GeometricSingularityLoop.SpectralZeta
+
+end

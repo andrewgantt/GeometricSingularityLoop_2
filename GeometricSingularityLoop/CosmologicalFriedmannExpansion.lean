@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.CosmologicalExpansion
@@ -21,3 +26,5 @@ theorem mod43_dark_energy_cosmic_acceleration
   nlinarith
 
 end GeometricSingularityLoop.CosmologicalExpansion
+
+end

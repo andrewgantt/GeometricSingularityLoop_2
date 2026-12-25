@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.RelativisticCurvature
@@ -21,3 +26,5 @@ theorem mod41_kretschmann_curvature_positive (r_s r : ℝ) (hrs : r_s ≠ 0) (hr
   exact div_pos h1 (pow_pos hr 6)
 
 end GeometricSingularityLoop.RelativisticCurvature
+
+end

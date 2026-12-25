@@ -1,8 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.PMNSNeutrino
 def pmnsTransitionProb (θ dm_sq L E : ℝ) : ℝ :=
@@ -19,3 +24,5 @@ theorem mod54_oscillation_wavelength_positive (dm_sq E : ℝ) (hdm : 0 < dm_sq) 
   unfold oscillationWavelength
   exact div_pos (mul_pos (by linarith [Real.pi_pos]) hE) hdm
 end GeometricSingularityLoop.PMNSNeutrino
+
+end

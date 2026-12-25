@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.M2M5Projection
 
@@ -47,3 +52,5 @@ theorem bps_nonneg_of_abs_le {M Z : ℝ} (h : |Z| ≤ M) :
 
 end
 end GeometricSingularityLoop.M2M5Projection
+
+end

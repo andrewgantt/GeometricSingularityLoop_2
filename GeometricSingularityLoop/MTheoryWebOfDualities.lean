@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.MTheoryDualities
 
@@ -52,3 +57,5 @@ theorem mTheoryCircleRadius_pos {g_s l_s : ℝ}
 
 end
 end GeometricSingularityLoop.MTheoryDualities
+
+end

@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.MTheoryBridge
 
@@ -87,3 +92,5 @@ theorem m11_sq_pos {V11 c_theta : ℝ} (hV : 0 < V11) (hc : 0 < c_theta) :
 
 end
 end GeometricSingularityLoop.MTheoryBridge
+
+end

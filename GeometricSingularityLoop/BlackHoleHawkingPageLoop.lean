@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.BlackHoleHawkingPage
 
@@ -35,3 +40,5 @@ theorem pageCurve_unitary_bound {S_rad S_bh : ℝ}
 
 end
 end GeometricSingularityLoop.BlackHoleHawkingPage
+
+end

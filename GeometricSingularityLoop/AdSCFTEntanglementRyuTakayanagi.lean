@@ -1,8 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.HolographicAdSCFT
 def ryuTakayanagiEntropy (area_gamma G_N : ℝ) : ℝ := area_gamma / (4 * G_N)
@@ -13,3 +18,5 @@ theorem mod57_ryu_takayanagi_and_central_charge_pos
   unfold ryuTakayanagiEntropy brownHenneauxCentralCharge
   exact ⟨div_pos hA (by linarith), div_pos (by linarith) (by linarith)⟩
 end GeometricSingularityLoop.HolographicAdSCFT
+
+end

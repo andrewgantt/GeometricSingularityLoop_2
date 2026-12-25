@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.ThermodynamicEntropy
@@ -20,3 +25,5 @@ theorem mod42_landauer_erasure_positive (k_B T : ℝ) (hk : 0 < k_B) (hT : 0 < T
   mul_pos (mul_pos hk hT) (Real.log_pos (by norm_num))
 
 end GeometricSingularityLoop.ThermodynamicEntropy
+
+end

@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.GaugeAnomaly
 def Y_QL : ℝ := 1 / 3
@@ -27,3 +32,5 @@ theorem mod51_verify_gauge_anomaly_cancellation :
   refine ⟨by norm_num, by norm_num, ⟨by norm_num, by norm_num⟩,
     ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩⟩
 end GeometricSingularityLoop.GaugeAnomaly
+
+end

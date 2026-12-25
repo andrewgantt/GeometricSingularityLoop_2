@@ -1,5 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.MaterialsPhysics
 structure RGStep where
@@ -16,3 +21,5 @@ theorem mod26_rg_contraction_bound (step : RGStep) (h_strict : 0 < step.remainde
         mul_lt_mul_of_pos_right step.h_gamma_lt_one h_strict
     _ = step.remainder_norm := one_mul step.remainder_norm
 end GeometricSingularityLoop.MaterialsPhysics
+
+end

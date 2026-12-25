@@ -1,5 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.MaterialsPhysics
 def skinModeAmplitude (beta_abs psi0_abs : ℝ) (n : ℕ) : ℝ := (beta_abs ^ n) * psi0_abs
@@ -13,3 +18,5 @@ theorem mod31_skin_edge_localization
   calc beta_abs ^ n * psi0_abs < 1 * psi0_abs := mul_lt_mul_of_pos_right h_pow h_psi0
     _ = psi0_abs := one_mul psi0_abs
 end GeometricSingularityLoop.MaterialsPhysics
+
+end

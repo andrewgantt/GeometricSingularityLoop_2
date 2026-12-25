@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.JosephsonSuperconductivity
@@ -20,3 +25,5 @@ theorem mod45_dc_josephson_current_bounds (I_c dphi : ℝ) (hIc : 0 ≤ I_c) :
   constructor <;> nlinarith
 
 end GeometricSingularityLoop.JosephsonSuperconductivity
+
+end

@@ -1,27 +1,32 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import GeometricSingularityLoop.GTOMUnifiedBridge
-import GeometricSingularityLoop.HolonomyBerryCurvature
-import GeometricSingularityLoop.SymplecticHamiltonianFlow
-import GeometricSingularityLoop.NoetherGaugeConservation
-import GeometricSingularityLoop.TopologicalKTheoryIndex
-import GeometricSingularityLoop.SpectralZetaDeterminant
-import GeometricSingularityLoop.QuantumInformationEntanglement
-import GeometricSingularityLoop.GeneralRelativisticGeodesicCurvature
-import GeometricSingularityLoop.ThermodynamicLandauerEntropy
-import GeometricSingularityLoop.CosmologicalFriedmannExpansion
-import GeometricSingularityLoop.SpinStatisticsDiracSpinor
-import GeometricSingularityLoop.QuantizedFluxJosephsonPhase
-import GeometricSingularityLoop.NonlinearSolitonKdV
-import GeometricSingularityLoop.NavierStokesVorticityEnergy
-import GeometricSingularityLoop.MaxwellElectrodynamicsPoynting
-import GeometricSingularityLoop.QuantumHarmonicOscillatorLadder
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import GeometricSingularityLoop.GTOMUnifiedBridge
+public import GeometricSingularityLoop.HolonomyBerryCurvature
+public import GeometricSingularityLoop.SymplecticHamiltonianFlow
+public import GeometricSingularityLoop.NoetherGaugeConservation
+public import GeometricSingularityLoop.TopologicalKTheoryIndex
+public import GeometricSingularityLoop.SpectralZetaDeterminant
+public import GeometricSingularityLoop.QuantumInformationEntanglement
+public import GeometricSingularityLoop.GeneralRelativisticGeodesicCurvature
+public import GeometricSingularityLoop.ThermodynamicLandauerEntropy
+public import GeometricSingularityLoop.CosmologicalFriedmannExpansion
+public import GeometricSingularityLoop.SpinStatisticsDiracSpinor
+public import GeometricSingularityLoop.QuantizedFluxJosephsonPhase
+public import GeometricSingularityLoop.NonlinearSolitonKdV
+public import GeometricSingularityLoop.NavierStokesVorticityEnergy
+public import GeometricSingularityLoop.MaxwellElectrodynamicsPoynting
+public import GeometricSingularityLoop.QuantumHarmonicOscillatorLadder
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.Milestone50
@@ -46,7 +51,7 @@ open GeometricSingularityLoop.QuantumOscillator
 theorem mod50_gtom_fifty_module_master_closure
     (u : GTOMGrandUnificationCert) (C : ℤ) (m R ω zp p r_s r_ext k_B l_P A T G_c ρ w p_d m_d c_l h_p e_c κ ν Ω ε₀ μ₀ Ex : ℝ)
     (n_s n_f : ℕ)
-    (hm : 0 < m) (hR : R ≠ 0) (hω : 0 < ω) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+    (_hm : 0 < m) (_hR : R ≠ 0) (hω : 0 < ω) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     (hrs : 0 < r_s) (hr_ext : r_s < r_ext) (hkB : 0 < k_B) (hlP : l_P ≠ 0) (hA : 0 < A) (hT : 0 < T)
     (hG : 0 < G_c) (hρ : 0 < ρ) (hw : w < -(1 / 3 : ℝ)) (hm_d : m_d ≠ 0) (hc_l : c_l ≠ 0)
     (hh : 0 < h_p) (he : 0 < e_c) (hκ : 0 < κ) (hν : 0 < ν) (hΩ : 0 < Ω)
@@ -88,3 +93,5 @@ theorem mod50_gtom_fifty_module_master_closure
   · exact ⟨mod49_zero_point_energy_positive h_p ω hh hω, mod49_canonical_ladder_commutator n_f⟩
 
 end GeometricSingularityLoop.Milestone50
+
+end

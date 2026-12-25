@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.WilsonianRG
 def wilsonBetaFunction (eps b g : ℝ) : ℝ := -eps * g + b * (g ^ 2)
@@ -16,3 +21,5 @@ theorem mod59_wilson_fisher_and_exponents
   · field_simp [ne_of_gt hb]; ring
   · exact mul_pos (one_div_pos.mpr hyt) (by linarith)
 end GeometricSingularityLoop.WilsonianRG
+
+end

@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.QuantumBellNonlocality
 
@@ -26,3 +31,5 @@ theorem tsirelson_sq_eq_eight :
 
 end
 end GeometricSingularityLoop.QuantumBellNonlocality
+
+end

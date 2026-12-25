@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.NonlinearSoliton
@@ -22,3 +27,5 @@ theorem mod46_kdv_binding_energy_negative (κ : ℝ) (hκ : 0 < κ) :
   unfold kdvHamiltonianEnergy; have hκ5 : 0 < κ ^ 5 := pow_pos hκ 5; linarith
 
 end GeometricSingularityLoop.NonlinearSoliton
+
+end

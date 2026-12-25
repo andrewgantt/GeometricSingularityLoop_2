@@ -1,4 +1,12 @@
-import Mathlib.NumberTheory.LSeries.Dirichlet
+module
+
+public import Mathlib.NumberTheory.LSeries.Dirichlet
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+
+public import Mathlib.NumberTheory.LSeries.Dirichlet
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.DirichletGRHBridge
 
@@ -29,3 +37,5 @@ theorem grh_primitive_character_from_spectral_axis
 
 end
 end GeometricSingularityLoop.DirichletGRHBridge
+
+end

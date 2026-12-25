@@ -1,6 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.QuantumErrorCorrection
 def maxCorrectableErrors (d : ℕ) : ℕ := (d - 1) / 2
@@ -10,3 +15,5 @@ theorem mod58_code_distance_and_singleton (d t : ℕ) (hd : 2 * t + 1 ≤ d) :
   unfold maxCorrectableErrors satisfiesQuantumSingleton
   exact ⟨by omega, ⟨by norm_num, by norm_num⟩⟩
 end GeometricSingularityLoop.QuantumErrorCorrection
+
+end

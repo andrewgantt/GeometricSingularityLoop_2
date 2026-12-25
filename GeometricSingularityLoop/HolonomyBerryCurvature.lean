@@ -1,6 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.DifferentialGeometry
@@ -25,3 +30,5 @@ theorem mod35_chern_quantization_wilson_loop (C : ℤ) :
   rw [h, Real.cos_add_int_mul_two_pi, Real.cos_zero]
 
 end GeometricSingularityLoop.DifferentialGeometry
+
+end

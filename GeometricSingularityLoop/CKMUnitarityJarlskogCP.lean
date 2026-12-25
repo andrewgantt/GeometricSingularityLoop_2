@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.CKMFlavorCP
 def ckmFirstRowNormSq (θ₁₂ θ₁₃ : ℝ) : ℝ :=
@@ -23,3 +28,5 @@ theorem mod53_jarlskog_cp_conserving_limits (θ₁₂ θ₁₃ θ₂₃ : ℝ) :
   unfold jarlskogInvariant
   exact ⟨by rw [Real.sin_zero]; ring, by rw [Real.sin_pi]; ring⟩
 end GeometricSingularityLoop.CKMFlavorCP
+
+end

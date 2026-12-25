@@ -1,11 +1,16 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.Milestone60
@@ -249,3 +254,5 @@ theorem mod60_gtom_sixty_module_grand_closure (cert : SixtyModuleRoadmapCert) :
     · exact mul_pos (one_div_pos.mpr cert.hyt_rg) (by linarith [cert.hη_rg])
 
 end GeometricSingularityLoop.Milestone60
+
+end

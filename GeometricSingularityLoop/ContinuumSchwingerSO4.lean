@@ -1,5 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.MaterialsPhysics
 def euclideanNormSq4D (x0 x1 x2 x3 : ℝ) : ℝ := x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2
@@ -12,3 +17,5 @@ theorem mod28_schwinger_so4_positivity (m x0 x1 x2 x3 : ℝ) (h_m : m ≠ 0) :
   have hx : 0 ≤ x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2 := by positivity
   linarith
 end GeometricSingularityLoop.MaterialsPhysics
+
+end

@@ -1,5 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
 noncomputable section
 namespace GeometricSingularityLoop.MaterialsPhysics
 structure LatticeGaugeConfig where
@@ -11,3 +16,5 @@ def latticeMassGap (cfg : LatticeGaugeConfig) : ℝ := cfg.beta * cfg.plaquette_
 theorem mod24_lattice_mass_gap_positive (cfg : LatticeGaugeConfig) :
     0 < latticeMassGap cfg := mul_pos cfg.h_beta cfg.h_coupling
 end GeometricSingularityLoop.MaterialsPhysics
+
+end

@@ -1,8 +1,13 @@
-import GeometricSingularityLoop.MTheoryControlCompactification
-import GeometricSingularityLoop.MTheoryThreeFormChernSimons
-import GeometricSingularityLoop.M2M5BraneLoopProjection
-import GeometricSingularityLoop.MTheoryWebOfDualities
-import GeometricSingularityLoop.SupergravityGravitinoSpinorBridge
+module
+
+public import GeometricSingularityLoop.MTheoryControlCompactification
+public import GeometricSingularityLoop.MTheoryThreeFormChernSimons
+public import GeometricSingularityLoop.M2M5BraneLoopProjection
+public import GeometricSingularityLoop.MTheoryWebOfDualities
+public import GeometricSingularityLoop.SupergravityGravitinoSpinorBridge
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.GTOM11DGrandClosure
 
@@ -70,3 +75,5 @@ theorem gtom_11d_cross_theory_grand_closure
 
 end
 end GeometricSingularityLoop.GTOM11DGrandClosure
+
+end

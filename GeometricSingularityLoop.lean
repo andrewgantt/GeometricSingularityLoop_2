@@ -1,3 +1,13 @@
+import GeometricSingularityLoop.TwistedContinuumGRH
+import GeometricSingularityLoop.WeilPrimeOrbitTrace
+import GeometricSingularityLoop.XiFredholmAndWeilTrace
+import GeometricSingularityLoop.XiFredholmBridge
+import GeometricSingularityLoop.TwistedOperatorSplit
+import GeometricSingularityLoop.EssentialSelfAdjointCore
+import GeometricSingularityLoop.Statements
+import GeometricSingularityLoop.CyclicLoopLadder
+import GeometricSingularityLoop.UnconditionalOperatorSplit
+import GeometricSingularityLoop.DirichletSingularityLoopGRH
 import GeometricSingularityLoop.DirichletLFunctionGRHBridge
 import GeometricSingularityLoop.QuantumEntanglementBellNonlocality
 import GeometricSingularityLoop.CosmologicalInflationSlowRoll
@@ -210,7 +220,7 @@ theorem top_level_gtom_riemann_hypothesis_bridge
         ∃ (γ : ℝ), s = (1 / 2 : ℂ) + (γ : ℂ) * Complex.I) :
     RiemannHypothesis := by
   intro s hs htriv hone
-  obtain ⟨γ, rfl⟩ := h_spectral_axis s hs htriv hone
+  obtain ⟨γ, rfl⟩ := h_spectral_axis s hs (not_exists.mp htriv) hone
   simp [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
 
 
@@ -226,9 +236,9 @@ theorem top_level_gtom_euler_loop_closure
     (gamma (omega + 2 * Real.pi) = gamma omega) := by
   dsimp only
   refine ⟨?_, ?_, ?_⟩
-  · rw [map_mul, Complex.normSq_ofReal, Complex.normSq_exp_ofReal_mul_I]
+  · rw [map_mul, Complex.normSq_ofReal, Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]
     ring
-  · rw [map_mul, Complex.normSq_ofReal, Complex.normSq_exp_ofReal_mul_I]
+  · rw [map_mul, Complex.normSq_ofReal, Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]
     positivity
   · congr 1
     push_cast
@@ -281,7 +291,9 @@ theorem top_level_gtom_navier_stokes_regularity
   · exact mul_nonneg hE0 (le_of_lt (Real.exp_pos _))
   · have harg : -2 * nu * k0 ^ 2 * t ≤ 0 := by
       have hk2 : 0 < k0 ^ 2 := sq_pos_of_ne_zero hk0
-      nlinarith
+      have hprod1 : 0 ≤ nu * k0 ^ 2 := mul_nonneg hnu.le hk2.le
+      have hprod2 : 0 ≤ nu * k0 ^ 2 * t := mul_nonneg hprod1 ht
+      linarith
     have hexp : Real.exp (-2 * nu * k0 ^ 2 * t) ≤ 1 := Real.exp_le_one_iff.mpr harg
     nlinarith
 
@@ -381,7 +393,7 @@ theorem top_level_gtom_rh_explicit_critical_line
     {s : ℂ} (hs : riemannZeta s = 0)
     (htriv : ∀ (n : ℕ), s ≠ -2 * (↑n + 1)) (hone : s ≠ 1) :
     s.re = 1 / 2 :=
-  top_level_gtom_riemann_hypothesis_bridge h_spectral_axis s hs htriv hone
+  top_level_gtom_riemann_hypothesis_bridge h_spectral_axis s hs (not_exists.mpr htriv) hone
 
 /-- **Top-Level Theorem 14 (Alpöge-Style Zero-Free Half-Plane $\operatorname{Re}(s) > 1/2$):**
 Proves that `riemannZeta s ≠ 0` across the entire open right half-plane
@@ -402,7 +414,7 @@ theorem top_level_gtom_rh_zero_free_half_plane
       simp
     linarith [Nat.cast_nonneg (α := ℝ) n]
   have hhalf : s.re = 1 / 2 :=
-    top_level_gtom_riemann_hypothesis_bridge h_spectral_axis s hs htriv hone
+    top_level_gtom_riemann_hypothesis_bridge h_spectral_axis s hs (not_exists.mpr htriv) hone
   linarith
 
 /-- **Top-Level Theorem 15 (4D Einstein Field Equation Recovery at Stabilized Vacuum):**
@@ -489,4 +501,38 @@ theorem top_level_gtom_dirichlet_lfunction_grh
   grh_critical_strip_from_spectral_axis χ h_spec
 
 end
+
+/--
+Root-level Bridge Theorem (Alpöge Endpoint #2):
+Directly derives unfolded `riemannZeta_eq_zero_re` from `/Users/andrewcasey/Desktop/GeometricSingularityLoop/GeometricSingularityLoop/DirichletSingularityLoopGRH.lean:29:theorem TwistedHilbertPolyaBridgeHypotheses.half_plane_nonvanishing`.
+-/
+theorem gsl_riemannZeta_eq_zero_re
+    (hHyp : HilbertPolyaBridgeHypotheses) :
+    ∀ s : ℂ, riemannZeta s = 0 → (∀ n : ℕ, s ≠ -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2 := by
+  have hRH : _root_.RiemannHypothesis := gsl_canonical_riemann_hypothesis hHyp
+  unfold _root_.RiemannHypothesis at hRH
+  intro s hs htriv h1
+  exact hRH s hs (not_exists.mpr htriv) h1
+
+/--
+Constructor bridge converting any proof of the untwisted `HilbertPolyaBridgeHypotheses`
+into the `N = 1` twisted spectral bridge `TwistedHilbertPolyaBridgeHypotheses 1 1`.
+-/
+theorem HilbertPolyaBridgeHypotheses.toTwistedModOne
+    (hHyp : HilbertPolyaBridgeHypotheses) :
+    TwistedHilbertPolyaBridgeHypotheses 1 (1 : DirichletCharacter ℂ 1) where
+  critical_strip_zero_on_line := by
+    intro s h0 h1 hz
+    rw [DirichletCharacter.LFunction_modOne_eq] at hz
+    exact hHyp.critical_strip_zero_on_line s h0 h1 hz
+
+/--
+Two-way equivalence at modulus `N = 1`: untwisted `HilbertPolyaBridgeHypotheses`
+implies `TwistedHilbertPolyaBridgeHypotheses 1 1` and recovers `_root_.RiemannHypothesis`.
+-/
+theorem hilbertPolyaBridge_implies_twistedModOne_and_RH
+    (hHyp : HilbertPolyaBridgeHypotheses) :
+    TwistedHilbertPolyaBridgeHypotheses 1 (1 : DirichletCharacter ℂ 1) ∧ _root_.RiemannHypothesis :=
+  ⟨hHyp.toTwistedModOne, gsl_canonical_riemann_hypothesis_of_twisted hHyp.toTwistedModOne⟩
+
 end GeometricSingularityLoop

@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+
 
 namespace GeometricSingularityLoop.MTheoryThreeForm
 
@@ -58,3 +63,5 @@ theorem shiftedFlux_unit_step (k : ℤ) (p1 : ℝ) :
 
 end
 end GeometricSingularityLoop.MTheoryThreeForm
+
+end

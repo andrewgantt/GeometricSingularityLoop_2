@@ -1,7 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 noncomputable section
 namespace GeometricSingularityLoop.SpinStatistics
@@ -23,3 +28,5 @@ theorem mod44_spin_statistics_parity (n : ℕ) :
   · rw [pow_add, pow_mul]; norm_num
 
 end GeometricSingularityLoop.SpinStatistics
+
+end
