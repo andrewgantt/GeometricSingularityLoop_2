@@ -30,7 +30,7 @@ theorem UnconditionalTwistedFourierCert.toTwistedBridgeHypotheses
     obtain ⟨n, hn⟩ := cert.twisted_spectral_isolation s hs0 hs1 hz
     have h_im := congrArg Complex.im hn
     simp only [criticalStripToSpectral, Complex.div_im, Complex.sub_im, Complex.sub_re,
-      Complex.div_ofNat_re, Complex.div_ofNat_im, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.div_ofNat_re, Complex.ofReal_im,
       Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im, Complex.normSq_I] at h_im
     linarith
 
