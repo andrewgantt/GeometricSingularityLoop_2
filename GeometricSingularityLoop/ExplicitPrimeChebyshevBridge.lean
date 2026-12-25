@@ -1,6 +1,9 @@
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.NumberTheory.VonMangoldt
-import GeometricSingularityLoop.ExplicitWeilMaster
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import GeometricSingularityLoop.ExplicitWeilMaster
+
+@[expose] public section
 
 /-!
 # Explicit Prime-Orbit & Chebyshev $\psi(x)$ Bridge
@@ -60,11 +63,11 @@ theorem chebyshev_psi_nat_succ_sub (n : ℕ) :
     psi ((n + 1 : ℕ) : ℝ) - psi (n : ℝ) = Λ (n + 1) := by
   rw [Chebyshev.psi_eq_sum_Icc ((n + 1 : ℕ) : ℝ), Chebyshev.psi_eq_sum_Icc (n : ℝ)]
   simp only [Nat.floor_natCast]
-  have hIcc : Finset.Icc 1 (n + 1) = insert (n + 1) (Finset.Icc 1 n) := by
+  have hIcc : Finset.Icc 0 (n + 1) = insert (n + 1) (Finset.Icc 0 n) := by
     ext k
     simp only [Finset.mem_Icc, Finset.mem_insert]
     omega
-  have hnotmem : n + 1 ∉ Finset.Icc 1 n := by
+  have hnotmem : n + 1 ∉ Finset.Icc 0 n := by
     simp only [Finset.mem_Icc]
     omega
   rw [hIcc, Finset.sum_insert hnotmem]
@@ -92,13 +95,17 @@ theorem vonMangoldt_abel_summation
       ext k; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
     have hnotmem_sub : m + 1 ∉ Finset.Icc 1 m := by
       simp only [Finset.mem_Icc]; omega
+    simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel] at ih
     rw [hIcc_succ, Finset.sum_insert hnotmem, ih]
-    simp only [Nat.add_sub_cancel]
-    rw [hIcc_sub, Finset.sum_insert hnotmem_sub]
+    have hsub : m + 1 + 1 - 1 = m + 1 := by omega
+    rw [hsub, hIcc_sub, Finset.sum_insert hnotmem_sub]
     have hstep := chebyshev_psi_nat_succ_sub (m + 1)
-    have hcast : ((m + 1 + 1 : ℕ) : ℝ) = ((m + 2 : ℕ) : ℝ) := by norm_num
-    rw [hcast] at hstep
-    linear_combination g (m + 2) * hstep
+    have hcast1 : ((m + 1 + 1 : ℕ) : ℝ) = ((m + 2 : ℕ) : ℝ) := by push_cast; ring
+    have hcast2 : (m + 1 + 1 : ℕ) = m + 2 := by omega
+    rw [hcast1, hcast2] at hstep
+    rw [Nat.succ_eq_add_one, hcast1]
+    rw [← hstep]
+    ring
 
 /-- **Chebyshev Upper Envelope on Prime-Orbit Weights (`ψ(N) ≤ π(N) * log N`):** -/
 theorem chebyshev_psi_le_primeCounting_mul_log (N : ℕ) :
@@ -106,3 +113,5 @@ theorem chebyshev_psi_le_primeCounting_mul_log (N : ℕ) :
   Chebyshev.psi_le_primeCounting_mul_log N
 
 end GeometricSingularityLoop
+
+end
