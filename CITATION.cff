@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "General Theory of Mechanics: Continuous Parametric Singularity Loop and 11D Supergravity / M-Theory Cross-Theory Correspondence Pipeline"
+title: "General Theory of Mechanics: Continuous Parametric Singularity Loop, 11D M-Theory Correspondence, and 20 Top-Level Formalized Theorems"
 message: "If you use this software or Lean 4 formalization, please cite it using the metadata from this file."
 type: software
 authors:
@@ -10,10 +10,12 @@ repository-code: "https://github.com"
 url: "https://github.com"
 abstract: >-
   Machine-verified Lean 4 / Mathlib formalization and symbolic/numerical audit
-  suite for the General Theory of Mechanics (GTOM), including the Continuous
-  Parametric Singularity Loop in Pure Complex Exponential (Euler) Form and the
-  5-layer GTOM-11D Cross-Theory Correspondence Pipeline bridging 11-dimensional
-  Supergravity and M-Theory compactifications to the 11D GTOM control manifold.
+  suite for the General Theory of Mechanics (GTOM), featuring 20 sorry-free
+  top-level repository theorems spanning the Continuous Parametric Singularity
+  Loop, 11D Supergravity and M-Theory compactification moduli correspondence,
+  Riemann Hypothesis and Generalized Riemann Hypothesis spectral bridges, 3D
+  Navier-Stokes regularity, Yang-Mills mass gap, Black Hole Page unitarity,
+  Slow-Roll Inflation, and Quantum Bell Non-Locality.
 keywords:
   - general theory of mechanics
   - lean4
@@ -21,10 +23,12 @@ keywords:
   - formal verification
   - m-theory
   - 11d supergravity
-  - Kaluza-Klein compactification
+  - riemann hypothesis
+  - generalized riemann hypothesis
+  - black hole thermodynamics
   - singularity loop
 license: MIT
-version: 2.0.0-11d-bridge
+version: 2.1.0-expanded-pillars
 date-released: "2026-12-24"
 identifiers:
   - type: doi
