@@ -123,6 +123,7 @@ public import GeometricSingularityLoop.DigammaCriticalLineIntegrability
 public import GeometricSingularityLoop.ExactWeilArchimedeanIdentity
 public import GeometricSingularityLoop.ExactGuinandWeilArchimedeanClosure
 public import GeometricSingularityLoop.ZetaZeroIsolatedFinsetEnclosure
+public import GeometricSingularityLoop.ZetaRectCauchyResidueUnconditional
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)

@@ -485,3 +485,17 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.finite_zeta_zeros_in_compact
 #print axioms GeometricSingularityLoop.eventually_mem_canonicalBoxEnclosedZeroSet
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_twoFieldGuinandWeilBridge
+
+-- 36. 100% Unconditional Rectangular Cauchy Residue Theorem for ζ'/ζ (Module 132)
+#check @GeometricSingularityLoop.zetaMulSubOne_ne_zero_of_one_le_re
+#check @GeometricSingularityLoop.zetaMulSubOne_ne_zero_of_neg_one_lt_re_le_zero
+#check @GeometricSingularityLoop.zetaZeroOrder_pos_of_zero
+#check @GeometricSingularityLoop.exists_analyticAt_logDeriv_zetaMulSubOne_sub_pole
+#check @GeometricSingularityLoop.differentiableOn_boxLogDerivRemainder
+#check @GeometricSingularityLoop.guinandWeilRectIntegral_weilZeta_unconditional
+
+#print axioms GeometricSingularityLoop.zetaMulSubOne_ne_zero_of_one_le_re
+#print axioms GeometricSingularityLoop.zetaMulSubOne_ne_zero_of_neg_one_lt_re_le_zero
+#print axioms GeometricSingularityLoop.zetaZeroOrder_pos_of_zero
+#print axioms GeometricSingularityLoop.differentiableOn_boxLogDerivRemainder
+#print axioms GeometricSingularityLoop.guinandWeilRectIntegral_weilZeta_unconditional
