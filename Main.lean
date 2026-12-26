@@ -588,3 +588,19 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.summable_criticalStripZero_paleyWiener
 #print axioms GeometricSingularityLoop.exactExplicitWeilFunctional_eq_tsum_criticalStripZeros
 #print axioms GeometricSingularityLoop.exactPaleyWienerWeilPositivity_of_riemannHypothesis
+
+-- 44. Translation-Correlation Boundedness & Laplace-Spectral Resolvent Identity (Module 140)
+#check @GeometricSingularityLoop.countable_criticalStripZero
+#check @GeometricSingularityLoop.weilTranslationCorr_eq_tsum
+#check @GeometricSingularityLoop.weilTranslationCorr_neg
+#check @GeometricSingularityLoop.norm_weilTranslationCorr_le_of_weilPositivity
+#check @GeometricSingularityLoop.continuous_weilTranslationCorr
+#check @GeometricSingularityLoop.differentiableOn_weilCorrLaplace
+#check @GeometricSingularityLoop.weilCorrLaplace_eq_weilSpectralResolvent
+
+#print axioms GeometricSingularityLoop.countable_criticalStripZero
+#print axioms GeometricSingularityLoop.weilTranslationCorr_eq_tsum
+#print axioms GeometricSingularityLoop.weilTranslationCorr_neg
+#print axioms GeometricSingularityLoop.norm_weilTranslationCorr_le_of_weilPositivity
+#print axioms GeometricSingularityLoop.differentiableOn_weilCorrLaplace
+#print axioms GeometricSingularityLoop.weilCorrLaplace_eq_weilSpectralResolvent
