@@ -69,3 +69,18 @@ end AxiomAudit
 
 def main : IO Unit :=
   IO.println "GeometricSingularityLoop: All 83 modules & flagship theorems verified cleanly."
+
+-- 7. Paley-Wiener Contour Explicit Formula & Positivity Bridge (Modules 96-99)
+#check @GeometricSingularityLoop.loopMellinFourierTransform_ibp_iter
+#check @GeometricSingularityLoop.norm_loopMellinFourierTransform_horizontal_decay
+#check @GeometricSingularityLoop.tendsto_log_sq_mul_inv_cube_atTop
+#check @GeometricSingularityLoop.PaleyWienerTruncatedResidue.tendsto_finiteZeroSpectralSum
+#check @GeometricSingularityLoop.PaleyWienerTestFunction.transform_involution_real
+#check @GeometricSingularityLoop.PaleyWienerTestFunction.selfConvolution_nonneg_on_critical_line
+
+#print axioms GeometricSingularityLoop.loopMellinFourierTransform_ibp_iter
+#print axioms GeometricSingularityLoop.norm_loopMellinFourierTransform_horizontal_decay
+#print axioms GeometricSingularityLoop.tendsto_log_sq_mul_inv_cube_atTop
+#print axioms GeometricSingularityLoop.PaleyWienerTruncatedResidue.tendsto_finiteZeroSpectralSum
+#print axioms GeometricSingularityLoop.PaleyWienerTestFunction.transform_involution_real
+#print axioms GeometricSingularityLoop.PaleyWienerTestFunction.selfConvolution_nonneg_on_critical_line

@@ -2,11 +2,8 @@ module
 
 public import GeometricSingularityLoop.TwistedContinuumGRH
 public import GeometricSingularityLoop.DirichletOrthogonalityWeilFilter
-public import GeometricSingularityLoop.ChebyshevPrimeOrbitMellinBridge
 public import GeometricSingularityLoop.WeilPrimeOrbitTrace
 public import GeometricSingularityLoop.WeilExplicitFunctional
-public import GeometricSingularityLoop.TwistedWeilExplicitFunctional
-public import GeometricSingularityLoop.AdelicTraceDefectBridge
 public import GeometricSingularityLoop.XiFredholmAndWeilTrace
 public import GeometricSingularityLoop.XiFredholmBridge
 public import GeometricSingularityLoop.TwistedOperatorSplit
@@ -90,6 +87,10 @@ public import GeometricSingularityLoop.WeilConvolutionBridge
 public import GeometricSingularityLoop.WeilPositivityEquivalence
 public import GeometricSingularityLoop.ZetaAnalyticityBridge
 public import GeometricSingularityLoop.ZetaFunctionalBridge
+public import GeometricSingularityLoop.PaleyWienerTestSpace
+public import GeometricSingularityLoop.PaleyWienerHorizontalDecay
+public import GeometricSingularityLoop.ContourWeilExplicitFormula
+public import GeometricSingularityLoop.PaleyWienerPositivityBridge
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
