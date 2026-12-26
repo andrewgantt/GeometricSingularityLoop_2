@@ -114,6 +114,7 @@ public import GeometricSingularityLoop.VonMangoldtPrimeOrbitIdentification
 public import GeometricSingularityLoop.VerticalContourArchimedeanReduction
 public import GeometricSingularityLoop.GammaRLogDerivExplicitFormula
 public import GeometricSingularityLoop.DigammaArchimedeanDensityBridge
+public import GeometricSingularityLoop.DigammaContourShiftToCriticalLine
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)

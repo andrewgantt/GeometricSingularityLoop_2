@@ -371,3 +371,16 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.tendsto_normalized_guinandWeilVerticalIntegral_of_digamma_target
 #print axioms GeometricSingularityLoop.half_digamma_pair_eq_digamma_sub_log_two_add_cot
 #print axioms GeometricSingularityLoop.half_digamma_pair_on_line_three_halves
+
+-- 27. Unconditional Archimedean Contour Shift to the Critical Line & Pole Extraction (Module 123)
+#check @GeometricSingularityLoop.gammaRLogDeriv_one_sub_pole_extract
+#check @GeometricSingularityLoop.gammaRLogDeriv_criticalLine_sum_eq_real
+#check @GeometricSingularityLoop.gammaRLogDeriv_criticalLine_re_eq_digamma
+#check @GeometricSingularityLoop.rectBoundary_inv_sub_eq_two_pi_I
+#check @GeometricSingularityLoop.verticalArchimedeanGammaIntegral_contour_shift_to_criticalLine
+
+#print axioms GeometricSingularityLoop.gammaRLogDeriv_one_sub_pole_extract
+#print axioms GeometricSingularityLoop.gammaRLogDeriv_criticalLine_sum_eq_real
+#print axioms GeometricSingularityLoop.gammaRLogDeriv_criticalLine_re_eq_digamma
+#print axioms GeometricSingularityLoop.rectBoundary_inv_sub_eq_two_pi_I
+#print axioms GeometricSingularityLoop.verticalArchimedeanGammaIntegral_contour_shift_to_criticalLine
