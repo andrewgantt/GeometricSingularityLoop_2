@@ -53,7 +53,7 @@ echo "=== [3/4] Running Axiom Audit, Git Push & Clipboard Telemetry ==="
 
 echo "=== [4/4] Next Autonomous Trigger ==="
 if [[ -n "$NEXT_MODULE" ]]; then
-  echo "AUTONOMOUS_NEXT_CUE: Immediately generate Module $((MODULE_NUM + 1)) (${NEXT_MODULE}) — Goal: ${NEXT_GOAL:-Continue roadmap} — and execute ./run_module.sh $((MODULE_NUM + 1)) ${NEXT_MODULE} <Module$((MODULE_NUM + 2))Name> "<Goal>" without stopping."
+  echo "AUTONOMOUS_NEXT_CUE: Immediately generate Module $((MODULE_NUM + 1)) (${NEXT_MODULE}) — Goal: ${NEXT_GOAL:-Continue roadmap} — and execute ./run_module.sh $((MODULE_NUM + 1)) ${NEXT_MODULE} <Module$((MODULE_NUM + 2))Name> \"<Goal>\" without stopping."
 else
   echo "AUTONOMOUS_NEXT_CUE: Determine Module $((MODULE_NUM + 1)) from proof status/roadmap and execute ./run_module.sh immediately without stopping."
 fi
