@@ -634,3 +634,12 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.exactLiCoeff_nonneg_of_riemannHypothesis
 #print axioms GeometricSingularityLoop.exists_max_norm_liOrb
 #print axioms GeometricSingularityLoop.liGeneratingSeries_eq_liSpectralSeries
+
+-- 47. Unconditional Pringsheim-Vivanti Theorem for Nonnegative Power Series (Module 143)
+#check @GeometricSingularityLoop.hasSum_recenter
+#check @GeometricSingularityLoop.exists_summable_gt_of_analytic_extension
+#check @GeometricSingularityLoop.summable_at_radius_of_analytic_extension
+
+#print axioms GeometricSingularityLoop.hasSum_recenter
+#print axioms GeometricSingularityLoop.exists_summable_gt_of_analytic_extension
+#print axioms GeometricSingularityLoop.summable_at_radius_of_analytic_extension
