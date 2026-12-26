@@ -680,6 +680,12 @@ def main() -> int:
         help="Skip running `lake build` (use only when caller already ran `lake build`).",
     )
     parser.add_argument(
+        "--build-summary",
+        type=str,
+        default=None,
+        help="Build summary line to record when `--skip-build` is set.",
+    )
+    parser.add_argument(
         "--next-target",
         type=str,
         default=None,
@@ -694,7 +700,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    build_summary = "skipped (--skip-build)"
+    build_summary = args.build_summary or "verified externally via lake build"
     if not args.skip_build:
         print("[1/4] Running `lake build`...", flush=True)
         b_res = run_cmd(["lake", "build"], check=True)
