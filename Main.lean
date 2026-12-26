@@ -447,3 +447,16 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.tendsto_criticalLineArchimedeanGammaIntegral_fullLine
 #print axioms GeometricSingularityLoop.re_digamma_criticalLine_eq_tsum
 #print axioms GeometricSingularityLoop.criticalLineArchimedeanFullIntegral_eq_tsum
+
+-- 33. Unconditional Exact Guinand-Weil Archimedean Evaluation (Module 129)
+#check @GeometricSingularityLoop.integral_exp_neg_mul_abs_fourier
+#check @GeometricSingularityLoop.lorentzian_plancherel_identity
+#check @GeometricSingularityLoop.integral_abs_mul_exp_neg_mul_abs
+#check @GeometricSingularityLoop.weierstrass_term_spectral_eq_real
+#check @GeometricSingularityLoop.criticalLineArchimedeanFullIntegral_eq_exactArchimedeanDensityIntegral
+#check @GeometricSingularityLoop.tendsto_criticalLineArchimedeanGammaIntegral_exact
+
+#print axioms GeometricSingularityLoop.integral_exp_neg_mul_abs_fourier
+#print axioms GeometricSingularityLoop.lorentzian_plancherel_identity
+#print axioms GeometricSingularityLoop.criticalLineArchimedeanFullIntegral_eq_exactArchimedeanDensityIntegral
+#print axioms GeometricSingularityLoop.tendsto_criticalLineArchimedeanGammaIntegral_exact
