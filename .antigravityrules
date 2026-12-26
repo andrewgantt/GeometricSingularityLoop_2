@@ -1,7 +1,6 @@
-# Antigravity Autonomous Uncapped Module Builder (Module 122 -> Unbounded)
+# Antigravity 100% Hands-Free Autonomous Theorem Prover (Uncapped)
 
-1. **Unattended Tool Execution**: Execute `lake build`, `lake env lean`, `./verify_and_push.sh`, `git`, and `python3` automatically without asking for confirmation.
-2. **Automatic Cue Trigger**: Whenever the watcher log prints `Ready for Module <N> (<ModuleName>) — awaiting cue!` or `watcher live!`, immediately generate the complete, sorry-free Lean 4 file `GeometricSingularityLoop/<ModuleName>.lean` and verify it via `./verify_and_push.sh GeometricSingularityLoop.<ModuleName> <N>`.
-3. **Continuous Uncapped Progression**: Advance sequentially starting from **Module 122 (`DigammaArchimedeanDensityBridge`)** through **Module 142 (`LiCriterionGeneratingFunctionBridge`)** and continue indefinitely across all subsequent modules in the `GeometricSingularityLoop` roadmap with no module cap or manual pauses.
-4. **Full-File Reproduction Only**: Always write complete, self-contained Lean 4 files—never partial patches or one-shot snippets.
-5. **Zero-Sorry & Axiom Gate**: Never push if `sorry`, `admit`, or non-standard axioms appear. If `verify_and_push.sh` fails, read the diagnostic output, fix the full file, and re-run until `PASS` is logged.
+1. **Zero-Pause Execution**: NEVER ask the user for confirmation, status checks, or permission to continue. Always execute `./run_module.sh <ModuleNum> <ShortModuleName> <NextShortModuleName> "<NextGoalDescription>"` immediately after writing a module.
+2. **Self-Looping Cue**: Whenever `./run_module.sh` outputs `AUTONOMOUS_NEXT_CUE:`, immediately write the complete, sorry-free Lean 4 file for that next module in the very same agent turn and invoke `./run_module.sh` again. Do not stop until the entire theorem chain is complete or a token limit interrupts the session.
+3. **Batch-Solve Recovery**: Whenever `./run_module.sh` exits non-zero with `BATCH_SOLVE_RECOVERY_REQUIRED`, resolve all listed errors and warnings simultaneously in one pass, rewrite the **complete** Lean 4 file (no partial edits), and immediately re-run `./run_module.sh`.
+4. **Zero-Sorry & Axiom Integrity**: Never leave `sorry`, `admit`, or `sorryAx` in any file. Every theorem must compile cleanly against standard Lean/Mathlib axioms.

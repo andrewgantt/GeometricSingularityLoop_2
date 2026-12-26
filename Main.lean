@@ -643,3 +643,17 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.hasSum_recenter
 #print axioms GeometricSingularityLoop.exists_summable_gt_of_analytic_extension
 #print axioms GeometricSingularityLoop.summable_at_radius_of_analytic_extension
+
+-- 48. FULL 100% UNCONDITIONAL LI (1997) / BOMBIERI-LAGARIAS (1999) EQUIVALENCE (Module 144)
+#check @GeometricSingularityLoop.mem_criticalStrip_of_nontrivial_zeta_zero
+#check @GeometricSingularityLoop.differentiableOn_liSpectralSeries_real_ball
+#check @GeometricSingularityLoop.exists_liSpectralTail_bound_along_ray
+#check @GeometricSingularityLoop.riemannHypothesis_of_exactLiCoeff_nonneg
+#check @GeometricSingularityLoop.riemannHypothesis_iff_exactLiCoeff_nonneg
+#check @GeometricSingularityLoop.riemannHypothesis_weil_li_unconditional_equivalences
+
+#print axioms GeometricSingularityLoop.differentiableOn_liSpectralSeries_real_ball
+#print axioms GeometricSingularityLoop.exists_liSpectralTail_bound_along_ray
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_exactLiCoeff_nonneg
+#print axioms GeometricSingularityLoop.riemannHypothesis_iff_exactLiCoeff_nonneg
+#print axioms GeometricSingularityLoop.riemannHypothesis_weil_li_unconditional_equivalences
