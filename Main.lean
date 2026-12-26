@@ -408,3 +408,17 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.differentiableOn_weierstrassDigamma
 #print axioms GeometricSingularityLoop.digamma_eq_weierstrassDigamma_of_real_Ioc
 #print axioms GeometricSingularityLoop.digamma_eq_weierstrassDigamma
+
+-- 30. Unconditional Archimedean Horizontal Shift Decay & Digamma Growth Bounds (Module 126)
+#check @GeometricSingularityLoop.norm_digamma_le_of_re_ge
+#check @GeometricSingularityLoop.norm_gammaRLogDeriv_le_of_re_ge
+#check @GeometricSingularityLoop.norm_gammaRLogDeriv_pair_le_on_shift_horiz
+#check @GeometricSingularityLoop.norm_shiftHorizontalArchimedeanError_le
+#check @GeometricSingularityLoop.tendsto_shiftHorizontalArchimedeanError_zero
+#check @GeometricSingularityLoop.tendsto_shiftHorizontalArchimedeanError_zero_comp
+
+#print axioms GeometricSingularityLoop.norm_digamma_le_of_re_ge
+#print axioms GeometricSingularityLoop.norm_gammaRLogDeriv_le_of_re_ge
+#print axioms GeometricSingularityLoop.norm_gammaRLogDeriv_pair_le_on_shift_horiz
+#print axioms GeometricSingularityLoop.norm_shiftHorizontalArchimedeanError_le
+#print axioms GeometricSingularityLoop.tendsto_shiftHorizontalArchimedeanError_zero
