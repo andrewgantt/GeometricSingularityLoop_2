@@ -112,6 +112,7 @@ public import GeometricSingularityLoop.PaleyWienerVerticalFourierInversion
 public import GeometricSingularityLoop.ZetaFunctionalLogDerivBridge
 public import GeometricSingularityLoop.VonMangoldtPrimeOrbitIdentification
 public import GeometricSingularityLoop.VerticalContourArchimedeanReduction
+public import GeometricSingularityLoop.GammaRLogDerivExplicitFormula
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)

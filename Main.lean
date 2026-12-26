@@ -341,3 +341,19 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.zetaLogDeriv_one_sub_rightVertical
 #print axioms GeometricSingularityLoop.normalized_guinandWeilVerticalIntegral_eq_prime_add_archimedean
 #print axioms GeometricSingularityLoop.tendsto_normalized_guinandWeilVerticalIntegral_of_archimedean_limit
+
+-- 25. Exact Gamma_R Log-Deriv, Digamma Recursion & Archimedean -f(0) log π Term (Module 121)
+#check @GeometricSingularityLoop.gammaRLogDeriv_eq_neg_half_log_pi_add_half_digamma
+#check @GeometricSingularityLoop.digamma_add_one
+#check @GeometricSingularityLoop.gammaRLogDeriv_add_two
+#check @GeometricSingularityLoop.gammaRLogDeriv_conj
+#check @GeometricSingularityLoop.gammaRLogDeriv_pair_eq_neg_log_pi_add_half_digamma_pair
+#check @GeometricSingularityLoop.vertical_const_log_pi_fullLine_eq
+#check @GeometricSingularityLoop.tendsto_vertical_const_log_pi_term
+
+#print axioms GeometricSingularityLoop.gammaRLogDeriv_eq_neg_half_log_pi_add_half_digamma
+#print axioms GeometricSingularityLoop.digamma_add_one
+#print axioms GeometricSingularityLoop.gammaRLogDeriv_add_two
+#print axioms GeometricSingularityLoop.gammaRLogDeriv_conj
+#print axioms GeometricSingularityLoop.vertical_const_log_pi_fullLine_eq
+#print axioms GeometricSingularityLoop.tendsto_vertical_const_log_pi_term

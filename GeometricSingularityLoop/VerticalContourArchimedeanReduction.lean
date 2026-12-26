@@ -118,7 +118,9 @@ theorem normalized_guinandWeilVerticalIntegral_eq_prime_add_archimedean
     have hpt : (box.leftRe : ℂ) + ((-y : ℝ) : ℂ) * Complex.I =
         1 - (((1 / 2 + box.σ₀ : ℝ) : ℂ) + (y : ℂ) * Complex.I) := by
       unfold GuinandWeilBox.leftRe
-      apply Complex.ext <;> simp <;> ring
+      apply Complex.ext
+      · simp; ring
+      · simp
     unfold weilZetaContourIntegrand
     rw [hpt, criticalStripToSpectral_one_sub, ← loopMellinFourierTransform_reflect,
         ← neg_mul, zetaLogDeriv_one_sub_rightVertical box.hσ₀ hav y]
