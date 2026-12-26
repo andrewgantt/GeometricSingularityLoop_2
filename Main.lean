@@ -499,3 +499,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.zetaZeroOrder_pos_of_zero
 #print axioms GeometricSingularityLoop.differentiableOn_boxLogDerivRemainder
 #print axioms GeometricSingularityLoop.guinandWeilRectIntegral_weilZeta_unconditional
+
+-- 37. ULTIMATE 1-Field Guinand-Weil Explicit Formula & RH Closure (Module 133)
+#check @GeometricSingularityLoop.mem_localZeros_of_hadamard_cert
+#check @GeometricSingularityLoop.exists_zeroFree_log_sq_height_of_hadamard_cert
+#check @GeometricSingularityLoop.finiteZeroSpectralSumWithMult_eq_contour_master_decomposition
+#check @GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_of_hadamard
+#check @GeometricSingularityLoop.riemannHypothesis_of_hadamardCert
+
+#print axioms GeometricSingularityLoop.mem_localZeros_of_hadamard_cert
+#print axioms GeometricSingularityLoop.exists_zeroFree_log_sq_height_of_hadamard_cert
+#print axioms GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_of_hadamard
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_hadamardCert
