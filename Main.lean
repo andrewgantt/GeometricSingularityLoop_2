@@ -259,3 +259,17 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.guinandWeilRectIntegral_inv_sub_eq_two_pi_I
 #print axioms GeometricSingularityLoop.guinandWeilRectIntegral_meromorphic_simple_poles
 #print axioms GeometricSingularityLoop.guinandWeilRectIntegral_weilZeta_of_principal_part
+
+-- 19. Right-Half-Plane Dirichlet Series & Vertical-Edge Prime-Orbit Bridge (Module 115)
+#check @GeometricSingularityLoop.zetaLogDeriv_eq_neg_LSeries_vonMangoldt
+#check @GeometricSingularityLoop.zetaLogDeriv_eq_neg_tsum_vonMangoldt
+#check @GeometricSingularityLoop.norm_zetaLogDeriv_le_of_re_ge
+#check @GeometricSingularityLoop.norm_zetaLogDeriv_rightVertical_le
+#check @GeometricSingularityLoop.norm_zetaLogDeriv_right_horizontal_le_log_sq
+#check @GeometricSingularityLoop.rightVertical_integral_eq_neg_tsum_vonMangoldt
+
+#print axioms GeometricSingularityLoop.zetaLogDeriv_eq_neg_LSeries_vonMangoldt
+#print axioms GeometricSingularityLoop.norm_zetaLogDeriv_le_of_re_ge
+#print axioms GeometricSingularityLoop.norm_zetaLogDeriv_rightVertical_le
+#print axioms GeometricSingularityLoop.norm_zetaLogDeriv_right_horizontal_le_log_sq
+#print axioms GeometricSingularityLoop.rightVertical_integral_eq_neg_tsum_vonMangoldt
