@@ -131,3 +131,19 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.weilInvolution_weilConvolution
 #print axioms GeometricSingularityLoop.weilInvolution_weilSelfConvolution
 #print axioms GeometricSingularityLoop.PaleyWienerContourSequence.tendsto_selfConvolution_fully_unconditional
+
+-- 11. Paley-Wiener Bump Realization & Spectral Peak Isolation (Module 107)
+#check @GeometricSingularityLoop.PaleyWienerTestFunction.ofBump
+#check @GeometricSingularityLoop.PaleyWienerTestFunction.ofBump_ne_zero
+#check @GeometricSingularityLoop.loopMellinFourierTransform_shift
+#check @GeometricSingularityLoop.loopMellinFourierTransform_modulate
+#check @GeometricSingularityLoop.weilSelfConvolution_at_zero
+#check @GeometricSingularityLoop.PaleyWienerTestFunction.transform_ofBump_zero_pos
+#check @GeometricSingularityLoop.exists_paleyWiener_peak_at
+
+#print axioms GeometricSingularityLoop.PaleyWienerTestFunction.ofBump_ne_zero
+#print axioms GeometricSingularityLoop.loopMellinFourierTransform_shift
+#print axioms GeometricSingularityLoop.loopMellinFourierTransform_modulate
+#print axioms GeometricSingularityLoop.weilSelfConvolution_at_zero
+#print axioms GeometricSingularityLoop.PaleyWienerTestFunction.transform_ofBump_zero_pos
+#print axioms GeometricSingularityLoop.exists_paleyWiener_peak_at
