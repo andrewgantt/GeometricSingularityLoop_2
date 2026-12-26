@@ -95,5 +95,5 @@ fi
   echo "================================================================="
   echo "Batch Check: ${BATCH_STATUS}"
   echo "Compressed Diagnostic Tracker -> Module ${MODULE_NUM} (${SHORT_NAME}): 0 errors, ${WARN_COUNT} warnings"
-  [[ -n "$WARN_LINES" ]] && echo "$WARN_LINES"
+  [[ -n "$WARN_LINES" ]] && echo "$WARN_LINES" || true
 } | tee "$DIAG_FILE" | pbcopy
