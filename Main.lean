@@ -571,3 +571,20 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_unconditional
 #print axioms GeometricSingularityLoop.tendsto_guinandWeil_selfConvolution_re_unconditional
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_exactWeilPositivity_and_residualBound
+
+-- 43. Unconditional Zero-Density, Global tsum Guinand-Weil Formula & RH → Weil Positivity (Module 139)
+#check @GeometricSingularityLoop.zetaZeroOrder_conj
+#check @GeometricSingularityLoop.zetaZeroOrder_one_sub
+#check @GeometricSingularityLoop.exists_unconditional_unitBand_zero_count
+#check @GeometricSingularityLoop.summable_criticalStripZero_inv_one_add_sq
+#check @GeometricSingularityLoop.summable_criticalStripZero_paleyWiener
+#check @GeometricSingularityLoop.exactExplicitWeilFunctional_eq_tsum_criticalStripZeros
+#check @GeometricSingularityLoop.exactPaleyWienerWeilPositivity_of_riemannHypothesis
+
+#print axioms GeometricSingularityLoop.zetaZeroOrder_conj
+#print axioms GeometricSingularityLoop.zetaZeroOrder_one_sub
+#print axioms GeometricSingularityLoop.exists_unconditional_unitBand_zero_count
+#print axioms GeometricSingularityLoop.summable_criticalStripZero_inv_one_add_sq
+#print axioms GeometricSingularityLoop.summable_criticalStripZero_paleyWiener
+#print axioms GeometricSingularityLoop.exactExplicitWeilFunctional_eq_tsum_criticalStripZeros
+#print axioms GeometricSingularityLoop.exactPaleyWienerWeilPositivity_of_riemannHypothesis
