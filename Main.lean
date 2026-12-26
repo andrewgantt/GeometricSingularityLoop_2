@@ -245,3 +245,17 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.exists_paleyWiener_arbitrarily_negative_at_offline_zero
 #print axioms GeometricSingularityLoop.no_isolated_offline_zero_of_paleyWiener_weilPositivity
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_paleyWienerContourSequence
+
+-- 18. Rectangular Cauchy Residue Theorem & Simple-Pole Winding (Module 114)
+#check @GeometricSingularityLoop.hasDerivAt_horizPolePrim
+#check @GeometricSingularityLoop.hasDerivAt_vertPolePrim
+#check @GeometricSingularityLoop.guinandWeilRectIntegral_inv_sub_eq_two_pi_I
+#check @GeometricSingularityLoop.normalized_guinandWeilRectIntegral_inv_sub
+#check @GeometricSingularityLoop.guinandWeilRectIntegral_meromorphic_simple_poles
+#check @GeometricSingularityLoop.guinandWeilRectIntegral_weilZeta_of_principal_part
+
+#print axioms GeometricSingularityLoop.hasDerivAt_horizPolePrim
+#print axioms GeometricSingularityLoop.hasDerivAt_vertPolePrim
+#print axioms GeometricSingularityLoop.guinandWeilRectIntegral_inv_sub_eq_two_pi_I
+#print axioms GeometricSingularityLoop.guinandWeilRectIntegral_meromorphic_simple_poles
+#print axioms GeometricSingularityLoop.guinandWeilRectIntegral_weilZeta_of_principal_part

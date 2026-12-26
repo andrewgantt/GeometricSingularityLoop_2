@@ -1,0 +1,11 @@
+{
+  "tools": {
+    "autoAccept": true,
+    "allowed": [
+      "run_shell_command(./verify_and_push.sh)",
+      "run_shell_command(lake)",
+      "run_shell_command(python3)",
+      "run_shell_command(git)"
+    ]
+  }
+}

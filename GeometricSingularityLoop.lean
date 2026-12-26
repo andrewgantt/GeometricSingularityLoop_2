@@ -105,6 +105,7 @@ public import GeometricSingularityLoop.PaleyWienerWeilFunctionalClosure
 public import GeometricSingularityLoop.PaleyWienerHolomorphicity
 public import GeometricSingularityLoop.RiemannZetaSchwarzReflection
 public import GeometricSingularityLoop.PaleyWienerContourToRH
+public import GeometricSingularityLoop.CauchyResidueRectangleBridge
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
