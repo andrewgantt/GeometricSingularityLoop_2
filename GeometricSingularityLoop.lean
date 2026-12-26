@@ -101,6 +101,7 @@ public import GeometricSingularityLoop.PaleyWienerConvolutionSmoothness
 public import GeometricSingularityLoop.PaleyWienerBumpRealization
 public import GeometricSingularityLoop.PaleyWienerPrimeOrbitFiniteness
 public import GeometricSingularityLoop.PaleyWienerArchimedeanIntegrability
+public import GeometricSingularityLoop.PaleyWienerWeilFunctionalClosure
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
