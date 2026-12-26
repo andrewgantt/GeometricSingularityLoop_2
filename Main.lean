@@ -163,3 +163,18 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_involution
 #print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_selfConvolution_im_eq_zero
 #print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_add
+
+-- 13. Paley-Wiener Archimedean Integrability & Full RHS Reality (Module 109)
+#check @GeometricSingularityLoop.archimedeanCoshKernel_le_exp_neg_half
+#check @GeometricSingularityLoop.integrable_exp_neg_abs
+#check @GeometricSingularityLoop.PaleyWienerTestFunction.integrable_archimedeanIntegrand
+#check @GeometricSingularityLoop.PaleyWienerTestFunction.transform_involution_conj
+#check @GeometricSingularityLoop.explicitArchimedeanTrace_involution
+#check @GeometricSingularityLoop.explicitFormulaRHS_selfConvolution_im_eq_zero
+#check @GeometricSingularityLoop.PaleyWienerContourSequence.tendsto_selfConvolution_re_explicit_formula
+
+#print axioms GeometricSingularityLoop.PaleyWienerTestFunction.integrable_archimedeanIntegrand
+#print axioms GeometricSingularityLoop.PaleyWienerTestFunction.transform_involution_conj
+#print axioms GeometricSingularityLoop.explicitArchimedeanTrace_involution
+#print axioms GeometricSingularityLoop.explicitFormulaRHS_selfConvolution_im_eq_zero
+#print axioms GeometricSingularityLoop.PaleyWienerContourSequence.tendsto_selfConvolution_re_explicit_formula
