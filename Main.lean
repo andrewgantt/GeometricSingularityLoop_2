@@ -523,3 +523,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.borel_caratheodory_norm_deriv
 #print axioms GeometricSingularityLoop.exists_holomorphic_log_on_ball
 #print axioms GeometricSingularityLoop.borel_caratheodory_logDeriv_zeroFree
+
+-- 39. Unconditional Blaschke Factorization & Jensen Zero-Count Bound (Module 135)
+#check @GeometricSingularityLoop.norm_blaschkeFactor_sphere_eq_one
+#check @GeometricSingularityLoop.logDeriv_blaschkeFactor
+#check @GeometricSingularityLoop.blaschkeQuotient_properties
+#check @GeometricSingularityLoop.norm_blaschkeQuotient_le
+#check @GeometricSingularityLoop.jensen_zero_count_bound
+
+#print axioms GeometricSingularityLoop.norm_blaschkeFactor_sphere_eq_one
+#print axioms GeometricSingularityLoop.logDeriv_blaschkeFactor
+#print axioms GeometricSingularityLoop.blaschkeQuotient_properties
+#print axioms GeometricSingularityLoop.jensen_zero_count_bound

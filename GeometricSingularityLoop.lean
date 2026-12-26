@@ -126,6 +126,7 @@ public import GeometricSingularityLoop.ZetaZeroIsolatedFinsetEnclosure
 public import GeometricSingularityLoop.ZetaRectCauchyResidueUnconditional
 public import GeometricSingularityLoop.SingleFieldGuinandWeilClosure
 public import GeometricSingularityLoop.BorelCaratheodoryBridge
+public import GeometricSingularityLoop.JensenBlaschkeZeroCountBridge
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
