@@ -211,3 +211,20 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.guinandWeilRectIntegral_weilZetaContourIntegrand_eq_zero
 #print axioms GeometricSingularityLoop.zetaLogDeriv_conj_of_riemannZeta_conj
 #print axioms GeometricSingularityLoop.norm_guinandWeilHorizontalIntegral_zeta_le_of_top
+
+-- 16. Unconditional Riemann Zeta Schwarz Reflection & Zero Symmetry (Module 112)
+#check @GeometricSingularityLoop.riemannZeta_conj
+#check @GeometricSingularityLoop.deriv_riemannZeta_conj
+#check @GeometricSingularityLoop.zetaLogDeriv_conj
+#check @GeometricSingularityLoop.norm_zetaLogDeriv_bottom_eq_top
+#check @GeometricSingularityLoop.norm_guinandWeilHorizontalIntegral_zeta_le_of_top_unconditional
+#check @GeometricSingularityLoop.mkPaleyWienerContourSequenceFromTop
+#check @GeometricSingularityLoop.riemannZeta_zero_conj
+#check @GeometricSingularityLoop.riemannZeta_zero_one_sub_conj
+
+#print axioms GeometricSingularityLoop.riemannZeta_conj
+#print axioms GeometricSingularityLoop.deriv_riemannZeta_conj
+#print axioms GeometricSingularityLoop.zetaLogDeriv_conj
+#print axioms GeometricSingularityLoop.norm_guinandWeilHorizontalIntegral_zeta_le_of_top_unconditional
+#print axioms GeometricSingularityLoop.riemannZeta_zero_conj
+#print axioms GeometricSingularityLoop.riemannZeta_zero_one_sub_conj

@@ -9,11 +9,19 @@ LOG_FILE = pathlib.Path("/tmp/lean_autopilot.log")
 CLIP_FILE = pathlib.Path("/tmp/lean_autopilot_clip.txt")
 os.chdir(REPO_DIR)
 
-if not os.environ.get("GEMINI_API_KEY"):
-    print("ERROR: Set GEMINI_API_KEY first: export GEMINI_API_KEY='your_key'")
+key = os.environ.get("GEMINI_API_KEY", "").strip()
+if not key:
+    msg = "BATCH_SOLVE_WARNING: GEMINI_API_KEY is not set! Run: export GEMINI_API_KEY='your_key' && python3 gemini_lean_autopilot.py"
+    print(msg)
+    subprocess.run(["pbcopy"], input=msg, text=True, check=False)
     sys.exit(1)
 
-client = genai.Client()
+if key.startswith("AQ."):
+    os.environ.pop("GEMINI_API_KEY", None)
+    client = genai.Client(vertexai=True, api_key=key)
+else:
+    client = genai.Client(api_key=key)
+
 MODEL = "gemini-2.5-pro"
 
 SYSTEM_PROMPT = """You are an expert Lean 4 + Mathlib v4.37 formalization engineer working on the GeometricSingularityLoop repository.
@@ -98,14 +106,13 @@ def run_axiom_gate(state: dict):
     combined = b.stdout + "\n" + b.stderr + "\n" + a.stdout + "\n" + a.stderr
     non_std = []
     axiom_lines = []
-    for l in combined.splitlines():
-        if "depends on axioms:" in l:
-            axiom_lines.append(l)
-            ax_part = l.split("depends on axioms:")[1].strip()
-            found = set(ax_part.replace("[", "").replace("]", "").replace(",", " ").split())
-            extra = found - {"propext", "Classical.choice", "Quot.sound"}
-            if extra:
-                non_std.append((l, list(extra)))
+    for m in re.finditer(r"('([^']+)'\s+depends on axioms:\s*\[([^\]]*)\])", combined, re.S):
+        raw_block = m.group(1).strip()
+        axiom_lines.append(raw_block)
+        found = {a.strip() for a in m.group(3).replace("\n", " ").split(",") if a.strip()}
+        extra = found - {"propext", "Classical.choice", "Quot.sound"}
+        if extra:
+            non_std.append((m.group(2).strip(), sorted(extra)))
     errors = [l for l in combined.splitlines() if "error:" in l]
     if not errors and not non_std:
         state["axiom_gate"] = "PASS (Standard axioms only)"
@@ -136,8 +143,14 @@ def solve_queue(queue: list[dict], max_iters: int = 8):
     }
     STATUS_FILE.write_text(json.dumps(state, indent=2))
 
-    for item in queue:
+    for idx, item in enumerate(queue):
         mod = item["module"]
+        next_item = queue[idx + 1] if idx + 1 < len(queue) else None
+        next_target = (
+            f"`{next_item['module']}`: {next_item['spec']}"
+            if next_item is not None
+            else None
+        )
         state["current_module"] = mod
         state["cascade_warning"] = False
         file_path = pathlib.Path(f"GeometricSingularityLoop/{mod}.lean")
@@ -169,8 +182,23 @@ def solve_queue(queue: list[dict], max_iters: int = 8):
                 f.write(diag + "\n")
 
             if passed:
-                subprocess.run(["git", "add", str(file_path), "GeometricSingularityLoop.lean"], check=False)
-                subprocess.run(["git", "commit", "-m", f"Autopilot: verify {mod} (sorry-free)"], check=False)
+                log_event(f"[{mod}] Running lake build, Main.lean audit, PROOF_STATUS.md update & git push...", state)
+                cmd = [sys.executable, str(REPO_DIR / "scripts" / "update_proof_status.py")]
+                if next_target:
+                    cmd.extend(["--next-target", next_target])
+                upd = subprocess.run(cmd, capture_output=True, text=True)
+                if upd.returncode != 0:
+                    state["axiom_gate"] = "FAIL"
+                    raise RuntimeError(
+                        f"[{mod}] Verification / PROOF_STATUS.md gate failed:\n{upd.stdout}\n{upd.stderr}"
+                    )
+                state["axiom_gate"] = "PASS (Standard axioms only)"
+                subprocess.run(["git", "add", "-A"], check=True)
+                subprocess.run(
+                    ["git", "commit", "-m", f"Autopilot: verify {mod} (sorry-free, standard axioms) & update PROOF_STATUS.md"],
+                    check=True,
+                )
+                subprocess.run(["git", "push"], check=True)
                 state["completed"].append(mod)
                 solved = True
                 break
@@ -190,28 +218,30 @@ def solve_queue(queue: list[dict], max_iters: int = 8):
 if __name__ == "__main__":
     QUEUE = [
         {
-            "module": "VerticalContourPrimeArchimedeanBridge",
+            "module": "UnconditionalPaleyWienerContourClosure",
             "spec": (
-                "Define the vertical contour difference on GuinandWeilBox (right edge Re = 1/2 + σ₀ minus left edge Re = 1/2 - σ₀), "
-                "prove the reflection symmetry across Re(s) = 1/2 using riemannXi_one_sub, and connect the vertical contour "
-                "integral to explicitArchimedeanTrace and explicitPrimeOrbitTrace in mkPaleyWienerTruncatedResidueFromContour."
+                "Define PaleyWienerContourSequence bundling box : ℕ → GuinandWeilBox, hσ_const, hT_lim, zeroSet, "
+                "h_cauchy_residue, h_vertical_trace, and uniform log^2(T) bounds on zetaLogDeriv; construct "
+                "PaleyWienerTruncatedResidue via mkPaleyWienerTruncatedResidueFromVerticalDecomposition; prove "
+                "tendsto_explicit_formula and combine with PaleyWienerPositivityBridge for self-convolved test functions."
             ),
             "context": [
-                "GeometricSingularityLoop/ZetaFunctionalBridge.lean",
-                "GeometricSingularityLoop/CauchyContourResidueBridge.lean",
-                "GeometricSingularityLoop/ZetaLogDerivHorizontalBound.lean",
+                "GeometricSingularityLoop/VerticalContourPrimeArchimedeanBridge.lean",
+                "GeometricSingularityLoop/PaleyWienerPositivityBridge.lean",
             ],
         },
         {
-            "module": "UnconditionalPaleyWienerContourClosure",
+            "module": "PaleyWienerConvolutionClosure",
             "spec": (
-                "Combine VerticalContourPrimeArchimedeanBridge and PaleyWienerTruncatedResidue.tendsto_finiteZeroSpectralSum "
-                "to assemble the unconditional Paley-Wiener explicit formula limit and wire it into PaleyWienerPositivityBridge."
+                "Prove that for any pw : PaleyWienerTestFunction, weilSelfConvolution pw.f has compact support "
+                "contained in [-2 * pw.A, 2 * pw.A], and prove the Fubini / translation-invariance factorization "
+                "loopMellinFourierTransform (weilSelfConvolution pw.f) z = loopMellinFourierTransform pw.f z * "
+                "loopMellinFourierTransform (weilInvolution pw.f) z."
             ),
             "context": [
-                "GeometricSingularityLoop/ContourWeilExplicitFormula.lean",
+                "GeometricSingularityLoop/PaleyWienerTestSpace.lean",
                 "GeometricSingularityLoop/PaleyWienerPositivityBridge.lean",
-                "GeometricSingularityLoop/VerticalContourPrimeArchimedeanBridge.lean",
+                "GeometricSingularityLoop/WeilConvolutionBridge.lean",
             ],
         },
     ]

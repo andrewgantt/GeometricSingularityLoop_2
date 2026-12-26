@@ -103,6 +103,7 @@ public import GeometricSingularityLoop.PaleyWienerPrimeOrbitFiniteness
 public import GeometricSingularityLoop.PaleyWienerArchimedeanIntegrability
 public import GeometricSingularityLoop.PaleyWienerWeilFunctionalClosure
 public import GeometricSingularityLoop.PaleyWienerHolomorphicity
+public import GeometricSingularityLoop.RiemannZetaSchwarzReflection
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
