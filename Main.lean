@@ -511,3 +511,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.exists_zeroFree_log_sq_height_of_hadamard_cert
 #print axioms GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_of_hadamard
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_hadamardCert
+
+-- 38. Unconditional Borel-Caratheodory Theorem & Disk Holomorphic Logarithm (Module 134)
+#check @GeometricSingularityLoop.borel_caratheodory_norm_sub
+#check @GeometricSingularityLoop.borel_caratheodory_norm_deriv
+#check @GeometricSingularityLoop.exists_holomorphic_primitive_on_ball
+#check @GeometricSingularityLoop.exists_holomorphic_log_on_ball
+#check @GeometricSingularityLoop.borel_caratheodory_logDeriv_zeroFree
+
+#print axioms GeometricSingularityLoop.borel_caratheodory_norm_sub
+#print axioms GeometricSingularityLoop.borel_caratheodory_norm_deriv
+#print axioms GeometricSingularityLoop.exists_holomorphic_log_on_ball
+#print axioms GeometricSingularityLoop.borel_caratheodory_logDeriv_zeroFree
