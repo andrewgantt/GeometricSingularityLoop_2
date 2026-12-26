@@ -147,3 +147,19 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.weilSelfConvolution_at_zero
 #print axioms GeometricSingularityLoop.PaleyWienerTestFunction.transform_ofBump_zero_pos
 #print axioms GeometricSingularityLoop.exists_paleyWiener_peak_at
+
+-- 12. Paley-Wiener Prime-Orbit Finiteness & Hermitian Trace (Module 108)
+#check @GeometricSingularityLoop.weilPrimePowerTerm_eq_zero_of_exp_lt_pow
+#check @GeometricSingularityLoop.explicitPrimeOrbitTrace_eq_finite_sum
+#check @GeometricSingularityLoop.explicitPrimeOrbitTrace_summable_outer
+#check @GeometricSingularityLoop.explicitPrimeOrbitTrace_involution
+#check @GeometricSingularityLoop.explicitPrimeOrbitTrace_selfConvolution_im_eq_zero
+#check @GeometricSingularityLoop.explicitPrimeOrbitTrace_smul
+#check @GeometricSingularityLoop.explicitPrimeOrbitTrace_add
+
+#print axioms GeometricSingularityLoop.weilPrimePowerTerm_eq_zero_of_exp_lt_pow
+#print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_eq_finite_sum
+#print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_summable_outer
+#print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_involution
+#print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_selfConvolution_im_eq_zero
+#print axioms GeometricSingularityLoop.explicitPrimeOrbitTrace_add
