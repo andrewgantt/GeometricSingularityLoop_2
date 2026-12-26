@@ -384,3 +384,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.gammaRLogDeriv_criticalLine_re_eq_digamma
 #print axioms GeometricSingularityLoop.rectBoundary_inv_sub_eq_two_pi_I
 #print axioms GeometricSingularityLoop.verticalArchimedeanGammaIntegral_contour_shift_to_criticalLine
+
+-- 28. Unified Asymptotic Guinand-Weil Explicit Formula & RH Closure (Module 124)
+#check @GeometricSingularityLoop.finiteZeroSpectralSum_eq_contour_master_decomposition
+#check @GeometricSingularityLoop.tendsto_normalized_horizontal_zero_of_top_bound
+#check @GeometricSingularityLoop.AsymptoticGuinandWeilBridge.tendsto_explicit_formula
+#check @GeometricSingularityLoop.AsymptoticGuinandWeilBridge.tendsto_selfConvolution_re
+#check @GeometricSingularityLoop.riemannHypothesis_of_asymptoticGuinandWeilBridge
+
+#print axioms GeometricSingularityLoop.finiteZeroSpectralSum_eq_contour_master_decomposition
+#print axioms GeometricSingularityLoop.tendsto_normalized_horizontal_zero_of_top_bound
+#print axioms GeometricSingularityLoop.AsymptoticGuinandWeilBridge.tendsto_explicit_formula
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_asymptoticGuinandWeilBridge

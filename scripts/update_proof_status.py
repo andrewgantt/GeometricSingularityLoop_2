@@ -128,6 +128,7 @@ REMAINING_HYPOTHESIS_STRUCTURES: list[str] = [
     "GeometricSingularityLoop.HilbertPolyaBridgeHypotheses",
     "GeometricSingularityLoop.Statements.GlobalGTOMSpectralBridge",
     "GeometricSingularityLoop.PaleyWienerContourSequence",
+    "GeometricSingularityLoop.AsymptoticGuinandWeilBridge",
 ]
 
 
