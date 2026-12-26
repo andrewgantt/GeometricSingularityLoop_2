@@ -396,3 +396,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.tendsto_normalized_horizontal_zero_of_top_bound
 #print axioms GeometricSingularityLoop.AsymptoticGuinandWeilBridge.tendsto_explicit_formula
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_asymptoticGuinandWeilBridge
+
+-- 29. Unconditional Complex Weierstrass Series for Digamma on Re(s) > 0 (Module 125)
+#check @GeometricSingularityLoop.norm_weierstrassDigammaTerm_le
+#check @GeometricSingularityLoop.summable_weierstrassDigammaTerm
+#check @GeometricSingularityLoop.differentiableOn_weierstrassDigamma
+#check @GeometricSingularityLoop.digamma_eq_weierstrassDigamma_of_real_Ioc
+#check @GeometricSingularityLoop.digamma_eq_weierstrassDigamma
+
+#print axioms GeometricSingularityLoop.summable_weierstrassDigammaTerm
+#print axioms GeometricSingularityLoop.differentiableOn_weierstrassDigamma
+#print axioms GeometricSingularityLoop.digamma_eq_weierstrassDigamma_of_real_Ioc
+#print axioms GeometricSingularityLoop.digamma_eq_weierstrassDigamma
