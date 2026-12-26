@@ -670,3 +670,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_discreteRealSpectrumWeilRealization
 #print axioms GeometricSingularityLoop.riemannHypothesis_iff_nonempty_discreteRealSpectrumWeilRealization
 #print axioms GeometricSingularityLoop.riemannHypothesis_six_way_unconditional_equivalence
+
+-- 50. Unconditional Riemann-von Mangoldt Global Zero-Count Bound & Genus-1 Exponent (Module 146)
+#check @GeometricSingularityLoop.zetaZeroCount
+#check @GeometricSingularityLoop.zetaZeroCount_mono
+#check @GeometricSingularityLoop.exists_unconditional_riemannVonMangoldt_upper_bound
+#check @GeometricSingularityLoop.summable_criticalStripZero_inv_one_add_rpow
+#check @GeometricSingularityLoop.summable_criticalStripZero_inv_norm_rpow
+
+#print axioms GeometricSingularityLoop.zetaZeroCount_mono
+#print axioms GeometricSingularityLoop.exists_unconditional_riemannVonMangoldt_upper_bound
+#print axioms GeometricSingularityLoop.summable_criticalStripZero_inv_one_add_rpow
+#print axioms GeometricSingularityLoop.summable_criticalStripZero_inv_norm_rpow

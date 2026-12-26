@@ -137,6 +137,7 @@ public import GeometricSingularityLoop.LiCriterionGeneratingFunctionBridge
 public import GeometricSingularityLoop.PringsheimNonnegativeSeriesBridge
 public import GeometricSingularityLoop.LiCriterionUnconditionalEquivalence
 public import GeometricSingularityLoop.ExplicitWeilOperatorRealization
+public import GeometricSingularityLoop.RiemannVonMangoldtZeroCountAsymptotic
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
