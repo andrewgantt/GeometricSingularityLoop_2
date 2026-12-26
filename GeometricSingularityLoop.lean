@@ -118,6 +118,7 @@ public import GeometricSingularityLoop.DigammaContourShiftToCriticalLine
 public import GeometricSingularityLoop.GuinandWeilAsymptoticClosure
 public import GeometricSingularityLoop.DigammaWeierstrassSeries
 public import GeometricSingularityLoop.ArchimedeanHorizontalDecayBridge
+public import GeometricSingularityLoop.ReducedAsymptoticGuinandWeilBridge
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)

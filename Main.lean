@@ -422,3 +422,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.norm_gammaRLogDeriv_pair_le_on_shift_horiz
 #print axioms GeometricSingularityLoop.norm_shiftHorizontalArchimedeanError_le
 #print axioms GeometricSingularityLoop.tendsto_shiftHorizontalArchimedeanError_zero
+
+-- 31. Reduced 4-Field Asymptotic Guinand-Weil Bridge & RH Closure (Module 127)
+#check @GeometricSingularityLoop.pigeonholeBoxSeq
+#check @GeometricSingularityLoop.tendsto_pigeonholeBoxSeq_T
+#check @GeometricSingularityLoop.ReducedAsymptoticGuinandWeilBridge.toAsymptoticGuinandWeilBridge
+#check @GeometricSingularityLoop.ReducedAsymptoticGuinandWeilBridge.tendsto_explicit_formula
+#check @GeometricSingularityLoop.riemannHypothesis_of_reducedAsymptoticGuinandWeilBridge
+
+#print axioms GeometricSingularityLoop.tendsto_pigeonholeBoxSeq_T
+#print axioms GeometricSingularityLoop.ReducedAsymptoticGuinandWeilBridge.toAsymptoticGuinandWeilBridge
+#print axioms GeometricSingularityLoop.ReducedAsymptoticGuinandWeilBridge.tendsto_explicit_formula
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_reducedAsymptoticGuinandWeilBridge
