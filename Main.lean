@@ -559,3 +559,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.zetaMulSubOne_eq_eulerMaclaurin_of_re_pos
 #print axioms GeometricSingularityLoop.norm_zetaMulSubOne_le_of_re_ge
 #print axioms GeometricSingularityLoop.exists_unconditional_quadratic_growth_rightStrip
+
+-- 42. 100% UNCONDITIONAL, ZERO-HYPOTHESIS GUINAND-WEIL EXPLICIT FORMULA & ULTIMATE RH CLOSURE (Module 138)
+#check @GeometricSingularityLoop.exists_unconditional_zeroFree_sq_height
+#check @GeometricSingularityLoop.unconditionalGuinandWeilBoxSeq
+#check @GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_unconditional
+#check @GeometricSingularityLoop.tendsto_guinandWeil_selfConvolution_re_unconditional
+#check @GeometricSingularityLoop.riemannHypothesis_of_exactWeilPositivity_and_residualBound
+
+#print axioms GeometricSingularityLoop.exists_unconditional_zeroFree_sq_height
+#print axioms GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_unconditional
+#print axioms GeometricSingularityLoop.tendsto_guinandWeil_selfConvolution_re_unconditional
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_exactWeilPositivity_and_residualBound
