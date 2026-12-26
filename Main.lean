@@ -617,3 +617,20 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.differentiableOn_weilSpectralResolvent_of_poleFree
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_exactPaleyWienerWeilPositivity
 #print axioms GeometricSingularityLoop.riemannHypothesis_iff_exactPaleyWienerWeilPositivity
+
+-- 46. Unconditional Li Criterion Absolute Convergence & Generating Function Bridge (Module 142)
+#check @GeometricSingularityLoop.exists_criticalStripZero_norm_pos_lower_bound
+#check @GeometricSingularityLoop.summable_criticalStripZero_inv_norm_sq
+#check @GeometricSingularityLoop.norm_sq_liOrb
+#check @GeometricSingularityLoop.summable_exactLiTerm
+#check @GeometricSingularityLoop.exactLiCoeff_nonneg_of_riemannHypothesis
+#check @GeometricSingularityLoop.exists_max_norm_liOrb
+#check @GeometricSingularityLoop.summable_liProdTerm
+#check @GeometricSingularityLoop.liGenerating_swap
+#check @GeometricSingularityLoop.liGeneratingSeries_eq_liSpectralSeries
+
+#print axioms GeometricSingularityLoop.summable_criticalStripZero_inv_norm_sq
+#print axioms GeometricSingularityLoop.summable_exactLiTerm
+#print axioms GeometricSingularityLoop.exactLiCoeff_nonneg_of_riemannHypothesis
+#print axioms GeometricSingularityLoop.exists_max_norm_liOrb
+#print axioms GeometricSingularityLoop.liGeneratingSeries_eq_liSpectralSeries
