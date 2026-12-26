@@ -1,8 +1,21 @@
 #!/usr/bin/env zsh
 set -o pipefail
 
-COMMIT_MSG="${1:-"chore: verified build, sorry-free & axiom-audited auto-push"}"
-NEXT_TARGET="${2:-}"
+if [[ -n "${1:-}" ]]; then
+  COMMIT_MSG="$1"
+elif [[ -f "/tmp/next_commit_msg.txt" ]]; then
+  COMMIT_MSG="$(cat /tmp/next_commit_msg.txt)"
+else
+  COMMIT_MSG="chore: verified build, sorry-free & axiom-audited auto-push"
+fi
+
+if [[ -n "${2:-}" ]]; then
+  NEXT_TARGET="$2"
+elif [[ -f "/tmp/next_target.txt" ]]; then
+  NEXT_TARGET="$(cat /tmp/next_target.txt)"
+else
+  NEXT_TARGET=""
+fi
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 BUILD_LOG="$(mktemp)"
 AXIOM_LOG="$(mktemp)"

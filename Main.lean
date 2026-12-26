@@ -604,3 +604,16 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.norm_weilTranslationCorr_le_of_weilPositivity
 #print axioms GeometricSingularityLoop.differentiableOn_weilCorrLaplace
 #print axioms GeometricSingularityLoop.weilCorrLaplace_eq_weilSpectralResolvent
+
+-- 45. FULL 100% UNCONDITIONAL WEIL (1952) POSITIVITY CRITERION EQUIVALENCE (Module 141)
+#check @GeometricSingularityLoop.exists_max_re_criticalStripZero_on_im_line
+#check @GeometricSingularityLoop.exists_poleFree_corridor_and_sep
+#check @GeometricSingularityLoop.differentiableOn_weilSpectralResolvent_of_poleFree
+#check @GeometricSingularityLoop.norm_weilSpectralCoeff_modulatedBump_pos
+#check @GeometricSingularityLoop.riemannHypothesis_of_exactPaleyWienerWeilPositivity
+#check @GeometricSingularityLoop.riemannHypothesis_iff_exactPaleyWienerWeilPositivity
+
+#print axioms GeometricSingularityLoop.exists_max_re_criticalStripZero_on_im_line
+#print axioms GeometricSingularityLoop.differentiableOn_weilSpectralResolvent_of_poleFree
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_exactPaleyWienerWeilPositivity
+#print axioms GeometricSingularityLoop.riemannHypothesis_iff_exactPaleyWienerWeilPositivity

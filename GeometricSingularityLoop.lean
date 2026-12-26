@@ -132,6 +132,7 @@ public import GeometricSingularityLoop.ZetaEulerMaclaurinGrowth
 public import GeometricSingularityLoop.UnconditionalGuinandWeilExplicitFormula
 public import GeometricSingularityLoop.UnconditionalZeroDensityAndAbsoluteConvergence
 public import GeometricSingularityLoop.WeilPositivityTranslationLaplaceBridge
+public import GeometricSingularityLoop.WeilPositivityCriterionEquivalence
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
