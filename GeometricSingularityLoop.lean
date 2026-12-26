@@ -93,6 +93,9 @@ public import GeometricSingularityLoop.ContourWeilExplicitFormula
 public import GeometricSingularityLoop.PaleyWienerPositivityBridge
 public import GeometricSingularityLoop.CauchyContourResidueBridge
 public import GeometricSingularityLoop.ZetaLogDerivHorizontalBound
+public import GeometricSingularityLoop.VerticalContourPrimeArchimedeanBridge
+public import GeometricSingularityLoop.UnconditionalPaleyWienerContourClosure
+public import GeometricSingularityLoop.PaleyWienerConvolutionClosure
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
