@@ -470,3 +470,18 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.exactArchimedeanDensityIntegral_involution
 #print axioms GeometricSingularityLoop.ExactGuinandWeilBridge.tendsto_explicit_formula
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_exactGuinandWeilBridge
+
+-- 35. Unconditional Analytic Isolated-Zero Enclosure & 2-Field RH Bridge (Module 131)
+#check @GeometricSingularityLoop.differentiable_zetaMulSubOne
+#check @GeometricSingularityLoop.zetaLogDeriv_add_pole_eq_logDeriv_zetaMulSubOne
+#check @GeometricSingularityLoop.analyticAt_logDeriv_zetaMulSubOne_one
+#check @GeometricSingularityLoop.finite_zeta_zeros_in_compact
+#check @GeometricSingularityLoop.canonicalBoxEnclosedZeroSet
+#check @GeometricSingularityLoop.eventually_mem_canonicalBoxEnclosedZeroSet
+#check @GeometricSingularityLoop.riemannHypothesis_of_twoFieldGuinandWeilBridge
+
+#print axioms GeometricSingularityLoop.differentiable_zetaMulSubOne
+#print axioms GeometricSingularityLoop.zetaLogDeriv_add_pole_eq_logDeriv_zetaMulSubOne
+#print axioms GeometricSingularityLoop.finite_zeta_zeros_in_compact
+#print axioms GeometricSingularityLoop.eventually_mem_canonicalBoxEnclosedZeroSet
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_twoFieldGuinandWeilBridge

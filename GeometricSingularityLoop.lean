@@ -122,6 +122,7 @@ public import GeometricSingularityLoop.ReducedAsymptoticGuinandWeilBridge
 public import GeometricSingularityLoop.DigammaCriticalLineIntegrability
 public import GeometricSingularityLoop.ExactWeilArchimedeanIdentity
 public import GeometricSingularityLoop.ExactGuinandWeilArchimedeanClosure
+public import GeometricSingularityLoop.ZetaZeroIsolatedFinsetEnclosure
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)
