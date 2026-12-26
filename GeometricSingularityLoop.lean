@@ -109,6 +109,7 @@ public import GeometricSingularityLoop.CauchyResidueRectangleBridge
 public import GeometricSingularityLoop.ZetaLogDerivDirichletVerticalBridge
 public import GeometricSingularityLoop.ZetaLogDerivHorizontalPigeonhole
 public import GeometricSingularityLoop.PaleyWienerVerticalFourierInversion
+public import GeometricSingularityLoop.ZetaFunctionalLogDerivBridge
 
 /-!
 # GeometricSingularityLoop — Unified Root Entry Point (v1.8.0 + v2.0.0-11d-bridge)

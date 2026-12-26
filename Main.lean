@@ -301,3 +301,19 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.rightVertical_dirichlet_term_fourier_inversion
 #print axioms GeometricSingularityLoop.rightVertical_fullLine_integral_eq_neg_primeOrbit_half
 #print axioms GeometricSingularityLoop.tendsto_rightVertical_integral_neg_primeOrbit_half
+
+-- 22. Functional-Equation Log-Deriv Reflection & Two-Sided Prime-Orbit Trace (Module 118)
+#check @GeometricSingularityLoop.completedZetaLogDeriv_one_sub
+#check @GeometricSingularityLoop.completedZetaLogDeriv_eq_zetaLogDeriv_add_gammaRLogDeriv
+#check @GeometricSingularityLoop.zetaLogDeriv_one_sub_add_zetaLogDeriv
+#check @GeometricSingularityLoop.zetaLogDeriv_one_sub_of_one_lt_re_im_ne_zero
+#check @GeometricSingularityLoop.loopMellinFourierTransform_reflect
+#check @GeometricSingularityLoop.twoSided_vertical_primeOrbit_sum_eq
+#check @GeometricSingularityLoop.tendsto_twoSided_primeOrbit_vertical_sum
+
+#print axioms GeometricSingularityLoop.completedZetaLogDeriv_one_sub
+#print axioms GeometricSingularityLoop.completedZetaLogDeriv_eq_zetaLogDeriv_add_gammaRLogDeriv
+#print axioms GeometricSingularityLoop.zetaLogDeriv_one_sub_add_zetaLogDeriv
+#print axioms GeometricSingularityLoop.zetaLogDeriv_one_sub_of_one_lt_re_im_ne_zero
+#print axioms GeometricSingularityLoop.twoSided_vertical_primeOrbit_sum_eq
+#print axioms GeometricSingularityLoop.tendsto_twoSided_primeOrbit_vertical_sum
