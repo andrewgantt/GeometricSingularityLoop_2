@@ -133,6 +133,7 @@ REMAINING_HYPOTHESIS_STRUCTURES: list[str] = [
     "GeometricSingularityLoop.ExactGuinandWeilBridge",
     "GeometricSingularityLoop.TwoFieldGuinandWeilBridge",
     "GeometricSingularityLoop.HadamardLocalPartialFractionCert",
+    "GeometricSingularityLoop.ZetaPolynomialStripGrowth",
 ]
 
 

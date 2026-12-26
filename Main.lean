@@ -535,3 +535,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.logDeriv_blaschkeFactor
 #print axioms GeometricSingularityLoop.blaschkeQuotient_properties
 #print axioms GeometricSingularityLoop.jensen_zero_count_bound
+
+-- 40. Unconditional Titchmarsh Lemma Alpha & Polynomial-Growth Explicit Formula Closure (Module 136)
+#check @GeometricSingularityLoop.titchmarsh_logDeriv_lemma_alpha
+#check @GeometricSingularityLoop.norm_riemannZeta_two_add_im_ge_quarter
+#check @GeometricSingularityLoop.exists_zeroFree_log_sq_height_of_polyGrowth
+#check @GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_of_polyGrowth
+#check @GeometricSingularityLoop.riemannHypothesis_of_zetaPolynomialStripGrowth
+
+#print axioms GeometricSingularityLoop.titchmarsh_logDeriv_lemma_alpha
+#print axioms GeometricSingularityLoop.norm_riemannZeta_two_add_im_ge_quarter
+#print axioms GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_of_polyGrowth
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_zetaPolynomialStripGrowth
