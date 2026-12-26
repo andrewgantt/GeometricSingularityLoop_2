@@ -442,6 +442,10 @@ def infer_next_module_target(scan: dict, explicit_target: str | None) -> dict:
 
     has_schwarz = "theorem riemannZeta_conj " in all_text
     has_from_top = "def mkPaleyWienerContourSequenceFromTop" in all_text
+    has_contour_to_rh = "theorem riemannHypothesis_of_paleyWienerContourSequence" in all_text
+    has_rect_residue = "theorem guinandWeilRectIntegral_meromorphic_simple_poles" in all_text
+    has_dirichlet_vert = "theorem rightVertical_integral_eq_neg_tsum_vonMangoldt" in all_text
+    has_horiz_pigeonhole = "theorem exists_box_sequence_with_top_bound" in all_text
     has_offline_isolation = bool(
         re.search(
             r"theorem\s+.*(?:offline_zero|off_line_zero|weilPositivity_implies_RH|riemannHypothesis_of_paleyWiener)",
@@ -499,6 +503,10 @@ def infer_next_module_target(scan: dict, explicit_target: str | None) -> dict:
         "next_mod_num": next_mod_num,
         "has_schwarz": has_schwarz,
         "has_from_top": has_from_top,
+        "has_contour_to_rh": has_contour_to_rh,
+        "has_rect_residue": has_rect_residue,
+        "has_dirichlet_vert": has_dirichlet_vert,
+        "has_horiz_pigeonhole": has_horiz_pigeonhole,
         "has_offline_isolation": has_offline_isolation,
         "has_uncond_vertical_trace": has_uncond_vertical_trace,
         "has_uncond_top_bound": has_uncond_top_bound,
@@ -562,19 +570,32 @@ def render_proof_status_md(
         else "Pending"
     )
     offline_status = (
-        "Proved"
-        if next_info["has_offline_isolation"]
+        "Partially discharged (`PaleyWienerContourToRH.lean`: unconditional off-line interferometer negativity `exists_paleyWiener_arbitrarily_negative_at_offline_zero`, unconditional isolated off-line pair exclusion `no_isolated_offline_zero_of_paleyWiener_weilPositivity`, and `riemannHypothesis_of_paleyWienerContourSequence`; general multi-zero `PaleyWienerOffLineDomination` & `PaleyWienerWeilPositivity` remain open)"
+        if next_info["has_contour_to_rh"]
         else "Open (forward direction `RH → explicitWeilFunctional ≥ 0` proved in `PaleyWienerWeilFunctionalClosure.lean`; converse off-line zero isolation open)"
+    )
+    residue_status = (
+        "Reduced to meromorphic principal-part expansion (`CauchyResidueRectangleBridge.lean`: unconditional rectangular winding `guinandWeilRectIntegral_inv_sub_eq_two_pi_I = 2πi`, `guinandWeilRectIntegral_meromorphic_simple_poles`, and `guinandWeilRectIntegral_weilZeta_of_principal_part`)"
+        if next_info["has_rect_residue"]
+        else "Open (`h_cauchy_residue` field in `mkPaleyWienerContourSequenceFromTop`)"
     )
     vertical_status = (
         "Proved"
         if next_info["has_uncond_vertical_trace"]
-        else "Open (`h_vertical_trace` field in `mkPaleyWienerContourSequenceFromTop`)"
+        else (
+            "Right vertical edge & uniform half-plane bound discharged (`ZetaLogDerivDirichletVerticalBridge.lean`: `norm_zetaLogDeriv_le_of_re_ge`, `rightVertical_integral_eq_neg_tsum_vonMangoldt`); Fourier-inversion term evaluation to `explicitPrimeOrbitTrace` + left-edge reflection to `explicitArchimedeanTrace` remain open"
+            if next_info["has_dirichlet_vert"]
+            else "Open (`h_vertical_trace` field in `mkPaleyWienerContourSequenceFromTop`)"
+        )
     )
     top_bound_status = (
         "Proved"
         if next_info["has_uncond_top_bound"]
-        else "Open (`hzeta_top` field in `mkPaleyWienerContourSequenceFromTop`; `hzeta_bot` permanently discharged via Schwarz reflection)"
+        else (
+            "Reduced to `HadamardLocalPartialFractionCert` (`ZetaLogDerivHorizontalPigeonhole.lean`: unconditional pigeonhole height selection `exists_pigeonhole_gap_in_unit_interval`, `exists_horizontal_log_sq_bound_of_hadamard_partial_fraction`, `exists_box_sequence_with_top_bound`, and `mkPaleyWienerContourSequenceFromHadamard`; right-segment `Re(s) ≥ σ₁ > 1` discharged unconditionally in Module 115)"
+            if next_info["has_horiz_pigeonhole"]
+            else "Open (`hzeta_top` field in `mkPaleyWienerContourSequenceFromTop`; `hzeta_bot` permanently discharged via Schwarz reflection)"
+        )
     )
 
     return f"""# `GeometricSingularityLoop` — Automated Proof & Verification Status
@@ -659,7 +680,7 @@ def render_proof_status_md(
 | :--- | :--- |
 | **Schwarz Reflection & Bottom-Edge Bound (`hzeta_bot`)** | {schwarz_status} |
 | **`PaleyWienerContourSequence.h_vertical_trace`** (Right-edge Euler product / Dirichlet series `-ζ'/ζ` → `explicitPrimeOrbitTrace` + functional-equation reflection → `explicitArchimedeanTrace`) | {vertical_status} |
-| **`PaleyWienerContourSequence.h_cauchy_residue`** (Meromorphic Cauchy residue expansion of `weilZetaContourIntegrand` on `GuinandWeilBox`) | Open (`h_cauchy_residue` field in `mkPaleyWienerContourSequenceFromTop`) |
+| **`PaleyWienerContourSequence.h_cauchy_residue`** (Meromorphic Cauchy residue expansion of `weilZetaContourIntegrand` on `GuinandWeilBox`) | {residue_status} |
 | **`PaleyWienerContourSequence.hzeta_top`** (Uniform `O((log T_k)^2)` bound on `‖(ζ'/ζ)(x + iT_k)‖` along zero-avoiding contour heights `T_k → ∞`) | {top_bound_status} |
 | **Off-Line Zero Positivity Isolation (Converse Weil Positivity → `_root_.RiemannHypothesis`)** | {offline_status} |
 | **Top-Level Closure Inputs (`SquareSummableWeilMasterRealization` / `RiemannVonMangoldtMasterSuite`)** | Open pending unconditional `AsymptoticWeilDistribution`, `spectrum`, `trace_formula_holds`, `zero_eventually_enclosed`, and `spectral_isolation_at_zero` |

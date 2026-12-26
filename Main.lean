@@ -273,3 +273,16 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.norm_zetaLogDeriv_rightVertical_le
 #print axioms GeometricSingularityLoop.norm_zetaLogDeriv_right_horizontal_le_log_sq
 #print axioms GeometricSingularityLoop.rightVertical_integral_eq_neg_tsum_vonMangoldt
+
+-- 20. Pigeonhole Zero-Avoiding Contour Heights & Hadamard O(log² T) Bound (Module 116)
+#check @GeometricSingularityLoop.exists_pigeonhole_gap_in_unit_interval
+#check @GeometricSingularityLoop.norm_inv_sub_le_of_im_gap
+#check @GeometricSingularityLoop.exists_horizontal_pole_sum_bound
+#check @GeometricSingularityLoop.exists_horizontal_log_sq_bound_of_hadamard_partial_fraction
+#check @GeometricSingularityLoop.exists_box_sequence_with_top_bound
+#check @GeometricSingularityLoop.mkPaleyWienerContourSequenceFromHadamard
+
+#print axioms GeometricSingularityLoop.exists_pigeonhole_gap_in_unit_interval
+#print axioms GeometricSingularityLoop.exists_horizontal_pole_sum_bound
+#print axioms GeometricSingularityLoop.exists_horizontal_log_sq_bound_of_hadamard_partial_fraction
+#print axioms GeometricSingularityLoop.exists_box_sequence_with_top_bound
