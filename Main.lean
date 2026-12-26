@@ -460,3 +460,13 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.lorentzian_plancherel_identity
 #print axioms GeometricSingularityLoop.criticalLineArchimedeanFullIntegral_eq_exactArchimedeanDensityIntegral
 #print axioms GeometricSingularityLoop.tendsto_criticalLineArchimedeanGammaIntegral_exact
+
+-- 34. Minimal 3-Field Exact Guinand-Weil Bridge & RH Closure (Module 130)
+#check @GeometricSingularityLoop.exactArchimedeanDensityIntegral_involution
+#check @GeometricSingularityLoop.ExactGuinandWeilBridge.tendsto_explicit_formula
+#check @GeometricSingularityLoop.ExactGuinandWeilBridge.tendsto_selfConvolution_re
+#check @GeometricSingularityLoop.riemannHypothesis_of_exactGuinandWeilBridge
+
+#print axioms GeometricSingularityLoop.exactArchimedeanDensityIntegral_involution
+#print axioms GeometricSingularityLoop.ExactGuinandWeilBridge.tendsto_explicit_formula
+#print axioms GeometricSingularityLoop.riemannHypothesis_of_exactGuinandWeilBridge
