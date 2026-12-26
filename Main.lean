@@ -329,3 +329,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.vonMangoldt_tsum_eq_explicitPrimeOrbitTrace
 #print axioms GeometricSingularityLoop.twoSided_vertical_primeOrbit_sum_eq_neg_explicitPrimeOrbitTrace
 #print axioms GeometricSingularityLoop.tendsto_twoSided_vertical_neg_explicitPrimeOrbitTrace
+
+-- 24. Unconditional Vertical Contour Split into Prime-Orbit Trace + Archimedean Gamma (Module 120)
+#check @GeometricSingularityLoop.avoidsTrivialGammaPoles_one
+#check @GeometricSingularityLoop.zetaLogDeriv_one_sub_rightVertical
+#check @GeometricSingularityLoop.differentiableAt_gammaRLogDeriv
+#check @GeometricSingularityLoop.normalized_guinandWeilVerticalIntegral_eq_prime_add_archimedean
+#check @GeometricSingularityLoop.tendsto_normalized_guinandWeilVerticalIntegral_of_archimedean_limit
+
+#print axioms GeometricSingularityLoop.avoidsTrivialGammaPoles_one
+#print axioms GeometricSingularityLoop.zetaLogDeriv_one_sub_rightVertical
+#print axioms GeometricSingularityLoop.normalized_guinandWeilVerticalIntegral_eq_prime_add_archimedean
+#print axioms GeometricSingularityLoop.tendsto_normalized_guinandWeilVerticalIntegral_of_archimedean_limit
