@@ -9,6 +9,7 @@ public import GeometricSingularityLoop.PaleyWienerConvolutionClosure
 namespace GeometricSingularityLoop
 
 open Complex MeasureTheory Set Filter Topology
+open scoped ContDiff
 
 /-- **Exponential Kernel Splitting (Negative Sign):**
 `exp (-I * z * u) = exp (-I * z * v) * exp (-I * z * (u - v))`. -/
@@ -165,7 +166,7 @@ Discharges `h_conv` completely in `PaleyWienerContourSequence.tendsto_direct_sel
 theorem PaleyWienerContourSequence.tendsto_direct_selfConvolution_unconditional
     (seq : PaleyWienerContourSequence)
     (pw : PaleyWienerTestFunction)
-    (hsmooth : ContDiff ℝ ⊤ (weilSelfConvolution pw.f)) :
+    (hsmooth : ContDiff ℝ ∞ (weilSelfConvolution pw.f)) :
     Tendsto
       (fun k : ℕ => finiteZeroSpectralSum (weilSelfConvolution pw.f) (seq.zeroSet k).zeros)
       atTop

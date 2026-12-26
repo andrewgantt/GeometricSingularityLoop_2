@@ -7,6 +7,7 @@ public import GeometricSingularityLoop.UnconditionalPaleyWienerContourClosure
 namespace GeometricSingularityLoop
 
 open Complex MeasureTheory Set Filter Topology
+open scoped ContDiff
 
 /-- **Compact Support Radius Doubling Under Weil Self-Convolution (`supp(f * f̃) ⊆ [-2A, 2A]`):** -/
 theorem weilSelfConvolution_support_subset
@@ -32,7 +33,7 @@ theorem weilSelfConvolution_support_subset
 /-- **Self-Convolved Paley–Wiener Test Function Package (`F = f * f̃ ∈ C_c^∞([-2A, 2A])`):** -/
 noncomputable def PaleyWienerTestFunction.selfConvolve
     (pw : PaleyWienerTestFunction)
-    (hsmooth : ContDiff ℝ ⊤ (weilSelfConvolution pw.f)) :
+    (hsmooth : ContDiff ℝ ∞ (weilSelfConvolution pw.f)) :
     PaleyWienerTestFunction where
   f := weilSelfConvolution pw.f
   A := 2 * pw.A
@@ -44,7 +45,7 @@ noncomputable def PaleyWienerTestFunction.selfConvolve
 theorem PaleyWienerContourSequence.tendsto_direct_selfConvolution
     (seq : PaleyWienerContourSequence)
     (pw : PaleyWienerTestFunction)
-    (hsmooth : ContDiff ℝ ⊤ (weilSelfConvolution pw.f))
+    (hsmooth : ContDiff ℝ ∞ (weilSelfConvolution pw.f))
     (h_conv : ∀ z : ℂ,
       loopMellinFourierTransform (weilSelfConvolution pw.f) z =
         loopMellinFourierTransform pw.f z *

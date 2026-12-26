@@ -13,13 +13,14 @@ public import GeometricSingularityLoop.LoopMellinTransform
 namespace GeometricSingularityLoop
 
 open Complex MeasureTheory Set
+open scoped ContDiff
 
 /-- **Compactly Supported Smooth Test Function (`C_c^∞([-A, A])`):** -/
 structure PaleyWienerTestFunction where
   f : ℝ → ℂ
   A : ℝ
   hA : 0 < A
-  smooth : ContDiff ℝ ⊤ f
+  smooth : ContDiff ℝ ∞ f
   support_subset : ∀ u : ℝ, A < |u| → f u = 0
 
 /-- Outside `[-A, A]`, `pw.f` vanishes identically. -/
@@ -61,8 +62,8 @@ noncomputable def PaleyWienerTestFunction.deriv
   A := pw.A
   hA := pw.hA
   smooth := by
-    have hfderiv : ContDiff ℝ ⊤ (fderiv ℝ pw.f) :=
-      pw.smooth.fderiv_right (m := ⊤) (le_refl ⊤)
+    have hfderiv : ContDiff ℝ ∞ (fderiv ℝ pw.f) :=
+      pw.smooth.fderiv_right (m := ∞) (by simp)
     have heq : _root_.deriv pw.f = fun x => fderiv ℝ pw.f x 1 := rfl
     rw [heq]
     exact hfderiv.clm_apply contDiff_const
