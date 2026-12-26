@@ -547,3 +547,15 @@ def main : IO Unit :=
 #print axioms GeometricSingularityLoop.norm_riemannZeta_two_add_im_ge_quarter
 #print axioms GeometricSingularityLoop.tendsto_guinandWeil_explicit_formula_of_polyGrowth
 #print axioms GeometricSingularityLoop.riemannHypothesis_of_zetaPolynomialStripGrowth
+
+-- 41. Unconditional Euler-Maclaurin Analytic Continuation & Quadratic Growth on Re(s) ≥ 1/20 (Module 137)
+#check @GeometricSingularityLoop.eulerMaclaurinTerm_eq_integral
+#check @GeometricSingularityLoop.norm_eulerMaclaurinTerm_le
+#check @GeometricSingularityLoop.zetaMulSubOne_eq_eulerMaclaurin_of_re_pos
+#check @GeometricSingularityLoop.norm_zetaMulSubOne_le_of_re_ge
+#check @GeometricSingularityLoop.exists_unconditional_quadratic_growth_rightStrip
+
+#print axioms GeometricSingularityLoop.eulerMaclaurinTerm_eq_integral
+#print axioms GeometricSingularityLoop.zetaMulSubOne_eq_eulerMaclaurin_of_re_pos
+#print axioms GeometricSingularityLoop.norm_zetaMulSubOne_le_of_re_ge
+#print axioms GeometricSingularityLoop.exists_unconditional_quadratic_growth_rightStrip
